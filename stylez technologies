@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylez Technologies — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e6;
+  --surface:#ffffff;
+  --surface-2:#fbf7ee;
+  --text:#171310;
+  --text-dim:#5c5346;
+  --gold:#a9791a;
+  --gold-bright:#c9962f;
+  --black:#111008;
+  --border:#e5d9bd;
+  --danger:#8c2f2f;
+  --success:#3f7a4a;
+  --shadow: 0 10px 30px rgba(20,16,8,0.12);
+  --radius: 14px;
+  --font-head:'Playfair Display', Georgia, serif;
+  --font-body:'Inter', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0a07;
+    --surface:#161309;
+    --surface-2:#1d190f;
+    --text:#f3ecd9;
+    --text-dim:#c9bd9f;
+    --gold:#d4af37;
+    --gold-bright:#f0cd5f;
+    --black:#000000;
+    --border:#332c1a;
+    --shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0a07;
+  --surface:#161309;
+  --surface-2:#1d190f;
+  --text:#f3ecd9;
+  --text-dim:#c9bd9f;
+  --gold:#d4af37;
+  --gold-bright:#f0cd5f;
+  --black:#000000;
+  --border:#332c1a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  transition:background .25s ease,color .25s ease;
+}
+img{max-width:100%;}
+a{color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-head); margin:0 0 .4em 0; letter-spacing:.2px;}
+p{margin:0 0 .8em 0; color:var(--text-dim); line-height:1.55;}
+button, input, select, textarea{font-family:var(--font-body); font-size:14px;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;}
+
+/* ---------- NAV ---------- */
+.topnav{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(180deg, var(--black), #1c1809);
+  border-bottom:1px solid var(--gold);
+  color:#f3ecd9;
+}
+.topnav-inner{max-width:1180px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--gold-bright);white-space:nowrap;cursor:pointer;}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#7a5a10);display:flex;align-items:center;justify-content:center;color:#100c04;font-weight:800;font-family:var(--font-head);box-shadow:var(--shadow);}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;}
+.navlinks a{
+  padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;
+  color:#e9ddb9;text-decoration:none;transition:.2s;border:1px solid transparent;
+}
+.navlinks a:hover{color:var(--gold-bright);}
+.navlinks a.active{background:rgba(212,175,55,.12);border-color:var(--gold);color:var(--gold-bright);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.icon-btn{
+  background:transparent;border:1px solid #3a3116;color:#e9ddb9;border-radius:10px;
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold-bright);}
+.cart-badge{position:relative;}
+.cart-count{
+  position:absolute;top:-6px;right:-6px;background:var(--gold);color:#151107;
+  font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0 3px;
+}
+
+/* ---------- GENERIC ---------- */
+.page{display:none;padding:36px 0 0;}
+.page.active{display:block;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:10px;border:1px solid var(--gold);
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:#171004;font-weight:700;cursor:pointer;transition:.2s;text-decoration:none;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.btn.dark{background:var(--black);color:var(--gold-bright);border:1px solid var(--gold);}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
+.btn.small{padding:7px 13px;font-size:13px;border-radius:8px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;
+}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:rgba(212,175,55,.15);color:var(--gold);border:1px solid var(--gold);}
+.grid{display:grid;gap:20px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:920px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}.grid-2{grid-template-columns:1fr;}}
+@media(max-width:620px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr;}.navlinks{display:none;}}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],textarea,select{
+  width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);outline:none;transition:.15s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18);}
+label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);margin-bottom:5px;}
+.field{margin-bottom:14px;}
+.hidden{display:none !important;}
+
+/* ---------- FOOTER ---------- */
+.site-footer{
+  margin-top:60px;padding:36px 0 26px;border-top:1px solid var(--border);
+  text-align:center;color:var(--text-dim);
+}
+.site-footer .brandline{
+  font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.site-footer small{display:block;margin-top:6px;font-size:12px;color:var(--text-dim);}
+
+/* ---------- HERO ---------- */
+.hero{
+  border-radius:20px;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 20% 20%, #241d0c, var(--black) 70%);
+  color:#f3ecd9;padding:64px 44px;border:1px solid var(--gold);
+}
+.hero h1{font-size:44px;max-width:680px;color:#fff;}
+.hero span{color:var(--gold-bright);}
+.hero p{color:#d8cca4;max-width:560px;font-size:16px;}
+.hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+.stats-strip{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap;}
+.stats-strip div b{display:block;font-size:26px;color:var(--gold-bright);font-family:var(--font-head);}
+.stats-strip div span{font-size:12px;color:#cabf99;text-transform:uppercase;letter-spacing:.5px;}
+
+/* ---------- PRODUCTS ---------- */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;margin:52px 0 20px;flex-wrap:wrap;gap:10px;}
+.product-card{display:flex;flex-direction:column;height:100%;}
+.product-emoji{font-size:30px;width:56px;height:56px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid var(--border);}
+.product-card h3{font-size:18px;}
+.product-price{font-family:var(--font-head);font-size:22px;color:var(--gold);font-weight:800;margin:8px 0 10px;}
+.product-price small{font-size:12px;color:var(--text-dim);font-family:var(--font-body);font-weight:500;}
+.product-foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:12px;}
+
+/* ---------- AUTH ---------- */
+.auth-wrap{max-width:440px;margin:20px auto 60px;}
+.tab-switch{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:4px;margin-bottom:22px;}
+.tab-switch button{flex:1;padding:10px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-weight:700;color:var(--text-dim);}
+.tab-switch button.active{background:var(--gold);color:#171004;}
+
+/* ---------- PORTAL LAYOUT ---------- */
+.portal-shell{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;}
+@media(max-width:820px){.portal-shell{grid-template-columns:1fr;}}
+.side-menu{display:flex;flex-direction:column;gap:4px;position:sticky;top:80px;}
+.side-menu button{
+  text-align:left;padding:11px 14px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--text);cursor:pointer;font-weight:600;font-size:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.side-menu button:hover{background:var(--surface-2);}
+.side-menu button.active{background:var(--black);color:var(--gold-bright);border-color:var(--gold);}
+.welcome-banner{
+  background:linear-gradient(120deg, var(--black), #221c0b);
+  color:#f3ecd9;border:1px solid var(--gold);border-radius:var(--radius);
+  padding:26px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+}
+.welcome-banner h2{color:#fff;margin:0;}
+.welcome-banner p{color:#cabf99;margin:4px 0 0;}
+.tabview{display:none;}
+.tabview.active{display:block;}
+
+/* ---------- CART ---------- */
+.cart-drawer{
+  position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--surface);
+  border-left:1px solid var(--gold);z-index:200;transition:right .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.25);
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{right:0;}
+.cart-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.cart-items{flex:1;overflow-y:auto;padding:14px 20px;}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cart-item b{font-size:14px;}
+.cart-item .qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.cart-item .qty-ctrl button{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;}
+.cart-foot{padding:16px 20px;border-top:1px solid var(--border);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:190;display:none;}
+.overlay.open{display:block;}
+
+/* ---------- MODALS ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(10,8,3,.55);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-back.open{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--gold);border-radius:16px;padding:28px;max-width:440px;width:100%;box-shadow:var(--shadow);}
+
+/* ---------- TABLE ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);}
+th{color:var(--text-dim);text-transform:uppercase;font-size:11px;letter-spacing:.4px;}
+tr:hover td{background:var(--surface-2);}
+
+/* ---------- CALCULATOR ---------- */
+.calc-box{max-width:320px;background:var(--black);border-radius:16px;padding:18px;border:1px solid var(--gold);}
+.calc-display{background:#000;color:var(--gold-bright);font-family:var(--font-head);font-size:30px;text-align:right;padding:16px 14px;border-radius:10px;margin-bottom:12px;min-height:36px;overflow-x:auto;letter-spacing:1px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.calc-grid button{
+  padding:16px 0;border-radius:10px;border:1px solid #3a3116;background:#1d190f;color:#f3ecd9;
+  font-size:17px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.calc-grid button:hover{background:#2a230f;}
+.calc-grid button.op{background:var(--gold);color:#171004;}
+.calc-grid button.wide{grid-column:span 2;}
+.calc-grid button.eq{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#171004;}
+
+/* ---------- CHAT / MESSAGES ---------- */
+.chat-box{display:flex;flex-direction:column;height:480px;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:75%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.4;}
+.msg.me{align-self:flex-end;background:var(--gold);color:#171004;border-bottom-right-radius:3px;}
+.msg.them{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:3px;}
+.msg small{display:block;opacity:.65;font-size:10px;margin-top:4px;}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--surface);}
+.chat-input input{flex:1;}
+.thread-list{display:flex;flex-direction:column;gap:6px;max-height:480px;overflow-y:auto;}
+.thread-item{padding:11px 13px;border-radius:10px;border:1px solid var(--border);cursor:pointer;background:var(--surface-2);}
+.thread-item.active{border-color:var(--gold);background:rgba(212,175,55,.12);}
+.thread-item b{font-size:13px;}
+.thread-item span{display:block;font-size:11px;color:var(--text-dim);}
+
+/* ---------- AI WIDGET ---------- */
+.ai-fab{
+  position:fixed;bottom:22px;right:22px;z-index:150;width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));border:2px solid var(--black);
+  display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:var(--shadow);
+}
+.ai-panel{
+  position:fixed;bottom:92px;right:22px;width:360px;max-width:92vw;height:480px;max-height:70vh;
+  background:var(--surface);border:1px solid var(--gold);border-radius:16px;z-index:150;
+  display:none;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);
+}
+.ai-panel.open{display:flex;}
+.ai-head{background:var(--black);color:var(--gold-bright);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+.ai-head b{font-family:var(--font-head);}
+.typing{font-size:12px;color:var(--text-dim);padding:0 16px 6px;}
+
+/* misc */
+.muted{color:var(--text-dim);font-size:13px;}
+.divider{height:1px;background:var(--border);margin:18px 0;}
+.flexrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.tag{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-dim);}
+.status-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--success);font-weight:700;}
+.status-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(63,122,74,.25);animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{opacity:1;}50%{opacity:.4;}100%{opacity:1;}}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--black);color:var(--gold-bright);padding:12px 20px;border-radius:10px;border:1px solid var(--gold);z-index:400;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;}
+.toast.show{opacity:1;top:90px;}
+.card{transition:transform .2s,border-color .2s,box-shadow .2s;}
+.product-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+.hero::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 70% 30%,rgba(212,175,55,.22),transparent 45%);animation:drift 12s ease-in-out infinite alternate;pointer-events:none;}
+.hero>*{position:relative;}
+@keyframes drift{to{transform:translate(-6%,8%) scale(1.1);}}
+.hero h1 span{background:linear-gradient(90deg,#f0cd5f,#fff1b8,#d4af37);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;}
+@keyframes shine{to{background-position:200% 0;}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:13px;cursor:pointer;}
+.chip:hover{border-color:var(--gold);}
+.chip.active{background:var(--gold);color:#171004;border-color:var(--gold);}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--text-dim);}
+.bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold-bright),var(--gold));min-height:3px;}
+.hbar{margin-bottom:12px;font-size:13px;}
+.hbar-track{height:9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin-top:5px;}
+.hbar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));}
+.testi p{font-style:italic;color:var(--text);}
+.testi b{color:var(--gold);}
+.est-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.est-row label{display:flex;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);font-weight:600;cursor:pointer;}
+.est-row input{width:auto;}
+.product-img{width:100%;border-radius:10px;margin-bottom:12px;border:1px solid var(--border);display:block;}
+.off{align-self:flex-start;margin-bottom:8px;}
+.promo{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:center;margin-bottom:20px;}
+@media(max-width:700px){.promo{grid-template-columns:1fr;}}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;}
+.langs label{display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0;font-weight:600;}
+
+/* ---------- STYLEZ PROFESSIONAL FINISH ---------- */
+:root{--radius:16px}
+body{letter-spacing:-.01em}
+.card,.module-card,.client-tool-card{box-shadow:0 8px 28px rgba(20,24,35,.07)}
+.btn{box-shadow:0 4px 12px rgba(169,121,26,.12)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.topnav{backdrop-filter:blur(14px)}
+@media(max-width:620px){.topnav-inner{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.navlinks{display:flex;overflow-x:auto;width:100%;order:3}.navlinks a{white-space:nowrap;padding:8px 11px}.hero{padding:38px 24px}.hero h1{font-size:clamp(30px,8vw,44px)}}
+.staff-action{white-space:nowrap}
+.staff-dormant{color:#a65b12;font-weight:800}
+.notice-panel{border:1px solid var(--gold);background:var(--surface-2);border-radius:12px;padding:14px;margin:12px 0}
+.manager-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:650px){.manager-grid{grid-template-columns:1fr}}
+/* ---------- ENTERPRISE PORTAL + AI CONCIERGE UPGRADE ---------- */
+.enterprise-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.enterprise-head .head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.portal-shell{grid-template-columns:245px minmax(0,1fr);gap:20px}
+#adminDash .portal-shell,#staffDash .portal-shell{align-items:start}
+#adminDash .side-menu,#staffDash .side-menu{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow)}
+.side-menu .menu-caption{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim);padding:13px 12px 5px;font-weight:800}
+#adminDash .side-menu button,#staffDash .side-menu button{font-size:12px;padding:10px 11px;white-space:nowrap}
+#adminDash .side-menu button.active,#staffDash .side-menu button.active{background:#111008;color:#f0cd5f}
+.kpi-card{position:relative;overflow:hidden;min-height:120px}
+.kpi-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;top:-40px;background:rgba(201,150,47,.10)}
+.kpi-card .kpi-value{font-size:28px;font-weight:800;color:var(--gold);margin:9px 0 4px;font-family:var(--font-head)}
+.kpi-card .kpi-foot{font-size:11px;color:var(--text-dim)}
+.enterprise-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.enterprise-toolbar input{max-width:280px}
+.enterprise-table{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.enterprise-table table{min-width:620px}
+.status-pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800;background:var(--surface-2);border:1px solid var(--border)}
+.status-pill.good{color:#3f9661}.status-pill.warn{color:#b9791c}.status-pill.bad{color:#b34a4a}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.module-card{padding:17px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.module-card .module-icon{font-size:23px;margin-bottom:10px}
+.module-card h4{margin-bottom:5px}
+.module-card p{font-size:12px;margin:0}
+.quick-action{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface-2);padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;color:var(--text)}
+.quick-action:hover{border-color:var(--gold)}
+.chart-placeholder{height:150px;display:flex;align-items:end;gap:9px;padding:12px 5px 0;border-bottom:1px solid var(--border)}
+.chart-placeholder span{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold-bright),var(--gold));min-height:8px}
+#aiPanel{position:fixed;inset:16px;width:auto;height:auto;max-width:none;max-height:none;bottom:16px;right:16px;border:1px solid #1b4e8a;border-radius:22px;background:#061321;color:#e8f1ff;z-index:350;display:none;box-shadow:0 24px 80px rgba(0,0,0,.5);overflow:hidden}
+#aiPanel.open{display:grid;grid-template-columns:220px minmax(0,1fr) 330px}
+.ai-sidebar{background:#07111e;border-right:1px solid #172d45;padding:18px 13px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.ai-brand{font-size:18px;font-weight:800;padding:9px 10px 17px;display:flex;align-items:center;gap:9px}
+.ai-brand-mark{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,#48b8ff,#3254db);display:grid;place-items:center;font-size:19px}
+.ai-side-link{border:0;background:transparent;color:#bdcde0;text-align:left;padding:12px;border-radius:10px;cursor:pointer;font-weight:600}
+.ai-side-link.active,.ai-side-link:hover{background:#12345a;color:#fff}
+.ai-side-bottom{margin-top:auto;border-top:1px solid #20344a;padding-top:14px;color:#a8bad0;font-size:12px}
+.ai-main{min-width:0;display:flex;flex-direction:column;padding:24px;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#0c2441 0%,#061321 58%)}
+.ai-main-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-main h2{font-family:var(--font-body);font-size:28px;color:#f3f7ff;margin:28px 0 6px}
+.ai-main h2 span{color:#55a5ff}
+.ai-main .ai-subtitle{color:#a8bad0}
+.ai-stage{flex:1;min-height:270px;display:flex;align-items:center;justify-content:center;position:relative}
+.ai-robot{width:210px;height:210px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#f4f8ff,#7897cb 58%,#344f86);box-shadow:0 0 0 12px rgba(44,133,255,.08),0 0 65px rgba(35,127,255,.35);display:grid;place-items:center;position:relative}
+.ai-robot-face{width:150px;height:105px;border-radius:38px;background:linear-gradient(160deg,#08182b,#020812);border:3px solid #8dbaff;display:flex;align-items:center;justify-content:center;gap:28px;box-shadow:inset 0 0 24px #183e78}
+.ai-eye{width:19px;height:27px;border-radius:50%;background:#27aaff;box-shadow:0 0 18px #168cff}
+.ai-mouth{position:absolute;top:133px;width:25px;height:11px;border-bottom:4px solid #299fff;border-radius:0 0 20px 20px}
+.ai-halo{position:absolute;width:280px;height:280px;border:1px solid rgba(63,146,255,.35);border-radius:50%;box-shadow:0 0 45px rgba(20,111,255,.1)}
+.ai-prompt-chip{position:absolute;background:#102944;border:1px solid #1b4774;color:#e4efff;padding:12px 14px;border-radius:15px;font-size:12px;max-width:150px}
+.ai-prompt-chip.one{left:2%;top:20%}.ai-prompt-chip.two{right:2%;top:20%}.ai-prompt-chip.three{left:3%;bottom:15%}.ai-prompt-chip.four{right:2%;bottom:15%}
+.ai-compose{display:flex;gap:9px;align-items:center;margin-top:12px}
+.ai-compose input{background:#020b16;border:1px solid #24466b;color:#fff;border-radius:30px;padding:16px 20px}
+.ai-compose .btn{background:#237ce9;border-color:#237ce9;color:#fff;border-radius:50%;width:50px;height:50px;padding:0;font-size:18px}
+.ai-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.ai-shortcuts button{border:1px solid #203e5e;background:#0a1b2d;color:#d9e9ff;border-radius:24px;padding:9px 13px;cursor:pointer;font-size:12px}
+.ai-right{background:#071321;border-left:1px solid #172d45;padding:18px 15px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.ai-widget{border:1px solid #1b344d;background:#0a1b2b;border-radius:16px;padding:15px}
+.ai-widget-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:800}
+.ai-widget-head a{font-size:11px;color:#82b7ff;cursor:pointer}
+.ai-integrations{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 7px;text-align:center}
+.ai-integration{font-size:10px;color:#d4e1f1}.ai-integration b{display:grid;place-items:center;margin:0 auto 5px;width:42px;height:42px;border-radius:12px;background:#122d49;font-size:20px}
+.ai-task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #1b3045;font-size:12px;color:#dce8f7}
+.ai-task:last-child{border:0}.ai-task input{width:15px;height:15px;accent-color:#398cff}
+.ai-productivity{display:flex;align-items:center;gap:16px}
+.ai-ring{width:100px;height:100px;border-radius:50%;background:conic-gradient(#4e9dff 0 87%,#18334f 87%);display:grid;place-items:center;flex-shrink:0}
+.ai-ring:before{content:'87%';width:78px;height:78px;border-radius:50%;background:#0a1b2b;display:grid;place-items:center;font-size:21px;font-weight:800}
+.ai-metrics{font-size:11px;color:#b5c6dc;line-height:1.8}
+.ai-close{border:1px solid #2a4562;background:#0c2138;color:#fff;border-radius:9px;padding:7px 10px;cursor:pointer}
+#aiMsgs{background:transparent;display:flex;max-height:118px;min-height:0;overflow:auto;padding:8px 2px;gap:7px}.ai-main .msg{font-size:12px}.ai-main .msg.them{background:#102944;border:1px solid #244b70;color:#e5f0ff}.ai-main .msg.me{background:#236fd0;color:#fff}
+@media(max-width:1000px){#aiPanel.open{grid-template-columns:190px minmax(0,1fr)}.ai-right{display:none}}
+@media(max-width:700px){.module-grid{grid-template-columns:1fr}.portal-shell{grid-template-columns:1fr}#adminDash .side-menu,#staffDash .side-menu{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side-menu .menu-caption{grid-column:1/-1}#aiPanel{inset:5px;border-radius:14px}#aiPanel.open{grid-template-columns:1fr}.ai-sidebar{display:none}.ai-main{padding:16px}.ai-main h2{font-size:23px}.ai-prompt-chip{display:none}.ai-stage{min-height:230px}.ai-robot{transform:scale(.82)}}
+
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+/* CLIENT EXPERIENCE — premium concierge workspace */
+#portalDash{--client-ink:#101827;--client-blue:#2563eb;--client-violet:#7657e8}
+#portalDash .welcome-banner{background:radial-gradient(circle at 85% 10%,rgba(212,175,55,.28),transparent 34%),linear-gradient(120deg,#101827,#172b48 65%,#202044);padding:30px;border:1px solid rgba(212,175,55,.7);box-shadow:0 18px 45px rgba(14,25,48,.16)}
+#portalDash .welcome-banner h2{font-family:var(--font-body);font-size:clamp(23px,3vw,32px);font-weight:800;letter-spacing:-.8px}
+#portalDash .welcome-banner p{color:#cbd5e1}
+#portalDash .portal-shell{grid-template-columns:235px minmax(0,1fr);gap:18px}
+#portalDash .side-menu{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+#portalDash .side-menu button{padding:12px 13px;border-radius:11px;font-size:13px}
+#portalDash .side-menu button.active{background:linear-gradient(110deg,#18243a,#263e61);color:#f4d77c;border-color:#b68a2d}
+#portalDash .tabview>.card,#portalDash .tabview .card{border-radius:17px}
+.client-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 10%,rgba(91,141,255,.22),transparent 32%),linear-gradient(135deg,#101827,#172b48);border:1px solid #30476b;color:#f8fafc;border-radius:20px;padding:25px;margin-bottom:18px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}
+.client-hero h3{font:800 23px var(--font-body);color:#fff;margin:9px 0}.client-hero p{color:#cbd5e1;max-width:560px}.client-hero .eyebrow{color:#f2d27a;font-size:11px;letter-spacing:1.5px;font-weight:800}.client-hero-art{min-height:145px;display:grid;place-items:center;font-size:76px;filter:drop-shadow(0 8px 22px #3978d988)}
+.client-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}.client-stat{padding:18px;border:1px solid var(--border);background:var(--surface);border-radius:16px;box-shadow:0 8px 24px rgba(20,30,50,.06)}.client-stat small{color:var(--text-dim);font-weight:700}.client-stat strong{display:block;font-size:25px;margin:8px 0 3px;color:var(--text)}.client-stat .stat-icon{width:35px;height:35px;border-radius:11px;background:#eaf1ff;display:grid;place-items:center;font-size:18px}
+.client-tools{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin:16px 0}.client-tool-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:18px;box-shadow:0 8px 24px rgba(20,30,50,.06)}.client-tool-card h3{font:750 16px var(--font-body)}.client-tool-card p{font-size:13px}.voice-orb{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#7bb4ff,#2563eb 60%,#143b9c);color:#fff;font-size:27px;box-shadow:0 0 0 8px rgba(37,99,235,.10),0 10px 30px #2563eb55}.voice-orb.listening{animation:voicePulse 1.1s infinite}.voice-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.voice-status,.gps-status{font-size:12px;color:var(--text-dim);margin-top:9px}.voice-transcript{padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;font-size:13px;min-height:40px;margin-top:10px}
+@keyframes voicePulse{50%{box-shadow:0 0 0 15px rgba(37,99,235,.07),0 0 0 27px rgba(37,99,235,.04),0 10px 30px #2563eb55;transform:scale(1.04)}}
+#dlMap{min-height:350px;border-radius:14px;overflow:hidden;background:#e8eef7}#dlMap .leaflet-container{height:380px;width:100%;font:13px var(--font-body);z-index:1}.gps-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:#eaf8ef;color:#187443;font-size:12px;font-weight:800}.gps-dot{width:8px;height:8px;background:#20a464;border-radius:50%;box-shadow:0 0 0 4px #20a46422}
+@media(max-width:850px){#portalDash .portal-shell{grid-template-columns:1fr}#portalDash .side-menu{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.client-hero{grid-template-columns:1fr}.client-hero-art{display:none}}
+@media(max-width:580px){.client-stat-grid{grid-template-columns:1fr}.client-tools{grid-template-columns:1fr}#portalDash .side-menu{grid-template-columns:1fr 1fr}#portalDash .side-menu button{font-size:12px;padding:10px 8px}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand" data-nav="home"><div class="mark">ST</div> STYLEZ TECHNOLOGIES</div>
+    <div class="navlinks">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#services" data-nav="home">Services</a>
+      <a href="#portal" data-nav="portal">Client Portal</a>
+      <a href="#staff" data-nav="staff">Staff Portal</a>
+      <a href="#admin" data-nav="admin">Admin Portal</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">🌓</button>
+      <button class="icon-btn cart-badge" id="cartBtn" title="Cart"><span>🛒</span><span class="cart-count hidden" id="cartCount">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="page-home">
+  <div class="wrap">
+    <section class="hero">
+      <span class="pill">New updates live · v3.0 · Estimator, Charts &amp; Filters</span>
+      <h1 style="margin-top:14px;">Digital growth, built in <span>gold-standard</span> craftsmanship.</h1>
+      <p>Stylez Technologies designs websites, configures software, and runs the marketing engine behind ambitious brands. Sign up as a client, get a live quote, and chat with our AI concierge in seconds.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#portal" data-nav="portal">Enter Client Portal</a>
+        <a class="btn secondary" href="#services">View Services &amp; Pricing</a>
+      </div>
+      <div class="stats-strip">
+        <div><b id="statClients">—</b><span>Registered Clients</span></div>
+        <div><b>6</b><span>Core Services</span></div>
+        <div><b id="statOrders">—</b><span>Orders Placed</span></div>
+        <div><b>24/7</b><span>AI Concierge</span></div>
+      </div>
+    </section>
+
+    <div class="section-title" id="services">
+      <h2>Products &amp; Services</h2>
+      <span class="muted">Sign in to the Client Portal to add items to your cart</span>
+    </div>
+    <div class="chips"></div>
+    <div class="grid grid-3" id="homeProductGrid"></div>
+
+    <div class="section-title">
+      <h2>Why Stylez Technologies</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><div class="product-emoji">⚡</div><h3>Fast Delivery</h3><p>Lean process, senior builders, launch-ready timelines.</p></div>
+      <div class="card"><div class="product-emoji">🛡️</div><h3>Reliable Support</h3><p>Direct messaging with your dedicated account team.</p></div>
+      <div class="card"><div class="product-emoji">📈</div><h3>Marketing-First</h3><p>Every build ships with growth and conversion in mind.</p></div>
+      <div class="card"><div class="product-emoji">🤝</div><h3>Transparent Pricing</h3><p>No hidden fees — estimate your project with our calculator.</p></div>
+    </div>
+
+    <div class="section-title"><h2>What Clients Say</h2></div>
+    <div class="grid grid-3">
+      <div class="card testi"><p>“Our new site launched in under two weeks and enquiries doubled.”</p><b>Amina K.</b> <span class="muted">· Retail founder</span></div>
+      <div class="card testi"><p>“Stylez connected our CRM and billing tools perfectly. Zero downtime.”</p><b>David M.</b> <span class="muted">· Operations lead</span></div>
+      <div class="card testi"><p>“The monthly marketing reports are clear, and the results speak for themselves.”</p><b>Grace N.</b> <span class="muted">· Agency owner</span></div>
+    </div>
+
+    <div class="site-footer"><div class="brandline">STYLEZ TECHNOLOGIES</div><small>© <span id="yr1"></span> Stylez Technologies. Gold-standard digital craftsmanship.</small></div>
+  </div>
+</div>
+
+<!-- ============ CLIENT PORTAL ============ -->
+<div class="page" id="page-portal">
+  <div class="wrap">
+
+    <!-- AUTH VIEW -->
+    <div id="portalAuth" class="auth-wrap">
+      <div class="tab-switch">
+        <button id="tabLoginBtn" class="active">Log In</button>
+        <button id="tabSignupBtn">Sign Up</button>
+      </div>
+      <div class="card" id="loginCard">
+        <h3>Welcome back</h3>
+        <p>Log in to view your dashboard, cart and messages.</p>
+        <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@company.com"></div>
+        <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+        <button class="btn" style="width:100%" id="loginSubmit">Log In</button>
+        <p class="muted" id="loginMsg" style="margin-top:10px;"></p>
+      </div>
+      <div class="card hidden" id="signupCard">
+        <h3>Create your account</h3>
+        <p>Join Stylez Technologies to request services and track your projects.</p>
+        <div class="field"><label>Full Name</label><input type="text" id="suName" placeholder="Jane Doe"></div>
+        <div class="field"><label>Email</label><input type="email" id="suEmail" placeholder="you@company.com"></div>
+        <div class="field"><label>Company (optional)</label><input type="text" id="suCompany" placeholder="Acme Inc."></div>
+        <div class="field"><label>Password</label><input type="password" id="suPassword" placeholder="Create a password"></div>
+        <button class="btn" style="width:100%" id="signupSubmit">Create Account</button>
+        <p class="muted" id="signupMsg" style="margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <!-- CLIENT DASHBOARD -->
+    <div id="portalDash" class="hidden">
+      <div class="welcome-banner">
+        <div>
+          <h2 id="clientWelcome">Welcome!</h2>
+          <p id="clientSub">Here's what's happening with your account today.</p>
+        </div>
+        <button class="btn dark" id="logoutBtn">Log Out</button>
+      </div>
+
+      <div class="portal-shell">
+        <div class="side-menu">
+          <button data-tab="overview" class="active">🏠 Overview</button>
+          <button data-tab="services">🛍️ Services &amp; Cart</button>
+          <button data-tab="orders">🧾 My Orders</button>
+          <button data-tab="calculator">🧮 Calculator</button>
+          <button data-tab="messages">💬 Messages</button>
+          <button data-tab="delivery">📍 Delivery Map</button>
+          <button data-tab="profile">⚙️ Profile Settings</button>
+        </div>
+
+        <div>
+          <div class="tabview active" data-tabview="overview">
+            <section class="client-hero"><div><span class="eyebrow">STYLEZ TECHNOLOGIES · CLIENT EXPERIENCE</span><h3>Your projects. Your progress. One smart workspace.</h3><p>Manage services, follow orders, reach our team and use your voice to get help. Your location is only accessed when you choose to activate GPS.</p><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" data-jump="services">Explore services</button><button class="btn small secondary" data-jump="delivery">Open live GPS</button></div></div><div class="client-hero-art">✦</div></section>
+            <div class="client-stat-grid"><div class="client-stat"><div class="stat-icon">🛍️</div><small>Cart items</small><strong id="clientStatCart">0</strong><span class="muted">Services ready to order</span></div><div class="client-stat"><div class="stat-icon">📦</div><small>My orders</small><strong id="clientStatOrders">0</strong><span class="muted">Track your requests</span></div><div class="client-stat"><div class="stat-icon">📍</div><small>GPS connection</small><strong id="clientStatGps" style="font-size:17px">Not active</strong><span class="muted">Activate when needed</span></div></div>
+            <div class="client-tools"><section class="client-tool-card"><div style="display:flex;gap:14px;align-items:center"><div class="voice-orb" id="clientVoiceOrb">🎙️</div><div><span class="pill">Hands-free assistant</span><h3 style="margin:8px 0 3px">Talk to Stylez Concierge</h3><p style="margin:0">Ask about services, orders or support by voice.</p></div></div><div class="voice-controls" style="margin-top:15px"><button class="btn small" id="clientVoiceStart">🎙 Activate voice</button><button class="btn small secondary" id="clientVoiceStop" disabled>Stop listening</button><button class="btn small ghost" id="clientVoiceMute">🔊 Voice replies on</button></div><div class="voice-status" id="clientVoiceStatus" aria-live="polite">Voice mode is off. Press Activate voice and allow microphone access.</div><div class="voice-transcript" id="clientVoiceTranscript">Your voice request will appear here.</div></section><section class="client-tool-card"><div class="flexrow"><h3>Live location</h3><span class="gps-pill"><span class="gps-dot"></span> GPS ready</span></div><p>Share your current position with the map to plan a delivery or service visit.</p><button class="btn small" id="clientGpsStart">📍 Activate my GPS</button> <button class="btn small secondary" id="clientGpsStop" disabled>Stop GPS</button><div class="gps-status" id="clientGpsStatus">Location has not been requested.</div><div class="muted" id="clientGpsCoords" style="font-size:11px;margin-top:6px">Coordinates are private until you choose to share them.</div></section></div>
+            <div class="card promo">
+              <div><span class="pill">New products</span><h3 style="margin-top:10px;">Watch what's new at Stylez</h3><p>Our latest services in a 12-second preview. Sound on for the full effect.</p><button class="btn small" id="promoBtn">▶ Play with sound</button></div>
+              <canvas id="promoCv" width="480" height="270" style="width:100%;border-radius:10px;border:1px solid var(--gold);"></canvas>
+            </div>
+            <div class="grid grid-3">
+              <div class="card"><span class="tag">Account</span><h3 style="margin-top:8px;" id="ovName">—</h3><p id="ovEmail">—</p></div>
+              <div class="card"><span class="tag">Cart</span><h3 style="margin-top:8px;" id="ovCartCount">0 items</h3><p>Ready when you are — add services from the catalog.</p></div>
+              <div class="card"><span class="tag">Orders</span><h3 style="margin-top:8px;" id="ovOrderCount">0 orders</h3><p>Total spent: <b id="ovSpent">$0</b></p></div>
+            </div>
+            <div class="divider"></div>
+            <div class="card">
+              <h3>Quick Actions</h3>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn small" data-jump="services">Browse Services</button>
+                <button class="btn small secondary" data-jump="calculator">Estimate a Project</button>
+                <button class="btn small ghost" data-jump="messages">Message Support</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabview" data-tabview="services">
+            <div class="flexrow"><h3 style="margin:0;">Our Services</h3><span class="muted">Prices in USD</span></div>
+            <div style="margin:14px 0;"><input type="text" id="pfSearch" placeholder="🔍 Search services…" style="max-width:280px;"></div>
+            <div class="chips"></div>
+            <div class="grid grid-3" id="portalProductGrid"></div>
+          </div>
+
+          <div class="tabview" data-tabview="orders">
+            <h3>Order History</h3>
+            <div id="clientOrdersWrap"><p class="muted">No orders yet — items you purchase will appear here.</p></div>
+          </div>
+
+          <div class="tabview" data-tabview="calculator">
+            <h3>Quick Calculator</h3>
+            <p class="muted">Crunch numbers for budgets and estimates.</p>
+            <div class="grid grid-2" style="align-items:start;"><div class="calc-box" id="calcClient"></div><div class="card" id="estimator"></div></div>
+          </div>
+
+          <div class="tabview" data-tabview="delivery">
+            <h3>Delivery &amp; GPS</h3>
+            <p class="muted">Choose where we collect from and where we deliver to.</p>
+            <div class="grid grid-2">
+              <div class="card">
+                <div class="field"><label>From</label><select id="dlFrom"></select></div>
+                <div class="field"><label>To</label><select id="dlTo"></select></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><button class="btn small secondary" id="dlGps">📡 Use my GPS</button><button class="btn small secondary" id="dlLive">🎯 Start live tracking</button><button class="btn small secondary" id="dlSim">▶ Simulate trip</button><button class="btn small secondary" id="dlSat">🛰️ Satellite on/off</button></div>
+                <div id="dlInfo" class="muted"></div>
+                <a class="btn small" id="dlOpen" target="_blank" rel="noopener" href="#" style="margin-top:12px;">Turn-by-turn in Google Maps</a> <a class="btn small secondary" id="dlSatLink" target="_blank" rel="noopener" href="#" style="margin-top:12px;">🛰️ Real satellite imagery</a>
+              </div>
+              <div class="card"><div id="dlMap"></div><p class="muted" style="margin:10px 0 0">Live map uses OpenStreetMap. Your blue marker follows your device GPS while tracking is active.</p></div>
+            </div>
+          </div>
+
+          <div class="tabview" data-tabview="profile">
+            <h3>Profile Settings</h3>
+            <div class="card" style="max-width:480px;">
+              <div class="field"><label>Full Name</label><input type="text" id="profName"></div>
+              <div class="field"><label>Email</label><input type="email" id="profEmail" autocomplete="email"></div>
+              <div class="field"><label>Company</label><input type="text" id="profCompany"></div>
+              <div class="field"><label>Phone</label><input type="tel" id="profPhone" placeholder="+256 ..."></div>
+              <div class="field"><label>New Password (optional)</label><input type="password" id="profPass" placeholder="Leave blank to keep current"></div>
+              <button class="btn" id="profSave" style="width:100%;">Save Changes</button>
+              <p class="muted" id="profMsg" style="margin-top:10px;"></p>
+            </div>
+          </div>
+
+          <div class="tabview" data-tabview="messages">
+            <h3>Message Support</h3>
+            <p class="muted">Chat directly with the Stylez Technologies team.</p>
+            <div class="chat-box">
+              <div class="chat-msgs" id="clientChatMsgs"></div>
+              <div class="chat-input">
+                <input type="text" id="clientChatInput" placeholder="Type a message...">
+                <button class="btn small" id="clientChatSend">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer"><div class="brandline">STYLEZ TECHNOLOGIES</div><small>© <span id="yr2"></span> Stylez Technologies. Gold-standard digital craftsmanship.</small></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PORTAL ============ -->
+<div class="page" id="page-admin">
+  <div class="wrap">
+
+    <div id="adminAuth" class="auth-wrap">
+      <div class="card">
+        <h3>Admin Sign In</h3>
+        <p>Restricted access — Stylez Technologies staff only.</p>
+        <div class="field"><label>Username</label><input type="text" id="adminUser" placeholder="admin"></div>
+        <div class="field"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+        <button class="btn" style="width:100%" id="adminLoginBtn">Enter Dashboard</button>
+        <p class="muted" id="adminMsg" style="margin-top:10px;">Demo credentials: <b>admin</b> / <b>Stylez@2026</b></p>
+      </div>
+    </div>
+
+    <div id="adminDash" class="hidden">
+      <div class="welcome-banner">
+        <div>
+          <h2>Marketing &amp; Operations Dashboard</h2>
+          <p><span class="status-live">Live</span> &nbsp;·&nbsp; Real-time signups, orders and messages</p>
+        </div>
+        <button class="btn dark" id="adminLogoutBtn">Log Out</button>
+      </div>
+
+      <div class="portal-shell">
+        <div class="side-menu">
+          <div class="menu-caption">Executive</div>
+          <button data-atab="marketing" class="active">📊 Executive Dashboard</button><button data-atab="marketingManager">📣 Marketing Manager</button>
+          <button data-atab="sales">📈 Sales Overview</button><button data-atab="deals">🤝 Deals Dashboard</button>
+          <button data-atab="leads">🎯 Leads Dashboard</button><button data-atab="projects">🗂️ Project Dashboard</button>
+          <button data-atab="revenue">💰 Revenue Summary</button><button data-atab="growth">🚀 Growth Dashboard</button>
+          <div class="menu-caption">CRM &amp; Operations</div>
+          <button data-atab="clients">👥 Contacts &amp; Companies</button><button data-atab="pipeline">🔀 Pipeline</button>
+          <button data-atab="proposals">📄 Proposals &amp; Contracts</button><button data-atab="estimations">🧮 Estimations</button>
+          <button data-atab="invoices">🧾 Invoices</button><button data-atab="orders">💳 Orders &amp; Payments</button>
+          <button data-atab="analytics">📊 Analytics &amp; Reports</button><button data-atab="activities">🕘 Activities &amp; Logs</button>
+          <div class="menu-caption">Administration</div>
+          <button data-atab="messages">💬 Messages &amp; Tickets</button><button data-atab="staff">👷 Human Resources</button>
+          <button data-atab="documents">📁 Document Centre</button><button data-atab="appointments">📅 Appointments</button>
+          <button data-atab="integrations">🔌 Integrations</button><button data-atab="security">🛡️ Security &amp; Settings</button>
+          <button data-atab="account">🏦 Company Account</button>
+        </div>
+
+        <div>
+          <div class="tabview active" data-atabview="marketing">
+            <div class="grid grid-4">
+              <div class="card"><span class="tag">Total Signups</span><h2 id="mkClients" style="margin-top:8px;">0</h2></div>
+              <div class="card"><span class="tag">Total Orders</span><h2 id="mkOrders" style="margin-top:8px;">0</h2></div>
+              <div class="card"><span class="tag">Revenue</span><h2 id="mkRevenue" style="margin-top:8px;">$0</h2></div>
+              <div class="card"><span class="tag">Messages</span><h2 id="mkMessages" style="margin-top:8px;">0</h2></div>
+            </div>
+            <div class="grid grid-2" style="margin-top:20px;"><div class="card"><h3>Signups · Last 7 Days</h3><div id="mkChartSignups"></div></div><div class="card"><h3>Revenue by Service</h3><div id="mkChartRevenue"></div></div></div>
+            <div class="card" style="margin-top:20px;"><h3>Project Progress</h3><div id="mkProject"></div></div>
+            <div class="card" style="margin-top:20px;"><h3>Sales Growth · Last 14 Days</h3><div id="mkChartGrowth"></div></div>
+            <div class="grid grid-2" style="margin-top:20px"><div class="card"><h3>Activity Count</h3><div class="est-row"><span>☎ Calls</span><b id="activityCalls">0</b></div><div class="est-row"><span>✉ Emails</span><b id="activityEmails">0</b></div><div class="est-row"><span>▣ Meetings</span><b id="activityMeetings">0</b></div></div><div class="card"><h3>Conversion Split</h3><div class="grid grid-2"><div><div class="kpi-value" id="conversionRate">0%</div><span class="muted">Converted</span><div class="hbar-track"><div class="hbar-fill" id="conversionBar" style="width:0%"></div></div></div><div><div class="kpi-value" id="progressRate">0%</div><span class="muted">In progress</span><div class="hbar-track"><div class="hbar-fill" id="progressBar" style="width:0%"></div></div></div></div></div></div>
+            <div class="grid grid-2" style="margin-top:20px"><div class="card"><h3>Top Revenue per Salesperson</h3><div id="salespersonBars" class="chart-placeholder"><span style="height:25%"></span><span style="height:55%"></span><span style="height:38%"></span><span style="height:76%"></span><span style="height:90%"></span></div></div><div class="card"><h3>Top Deals Closed per User</h3><div id="closedDealsBars"></div></div></div>
+            <div class="section-title"><h3 style="margin:0;">Newest Signups</h3></div>
+            <div class="card"><div id="mkSignupList"><p class="muted">Waiting for signups…</p></div></div>
+          </div>
+
+          <div class="tabview" data-atabview="clients">
+            <h3>All Registered Clients</h3>
+            <div class="card">
+              <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Joined</th></tr></thead>
+                <tbody id="clientsTableBody"><tr><td colspan="4" class="muted">No clients yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tabview" data-atabview="orders">
+            <h3>Orders &amp; Payments</h3>
+            <div class="card">
+              <table>
+                <thead><tr><th>Client</th><th>Items</th><th>Total</th><th>Assigned to</th><th>Progress</th></tr></thead>
+                <tbody id="ordersTableBody"><tr><td colspan="5" class="muted">No orders yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          
+<div class="tabview" data-atabview="marketingManager">
+  <div class="enterprise-head"><div><h3>Marketing Manager Workspace</h3><p class="muted">Campaign planning, lead follow-up, customer growth and performance reporting.</p></div><span class="pill">Marketing operations</span></div>
+  <div class="grid grid-3">
+    <div class="card kpi-card"><span class="tag">Total leads</span><div class="kpi-value" id="mmLeads">0</div><span class="kpi-foot">Recorded in the CRM</span></div>
+    <div class="card kpi-card"><span class="tag">Orders</span><div class="kpi-value" id="mmOrders">0</div><span class="kpi-foot">All customer orders</span></div>
+    <div class="card kpi-card"><span class="tag">Sales value</span><div class="kpi-value" id="mmRevenue">$0</div><span class="kpi-foot">Recorded order totals</span></div>
+  </div>
+  <div class="manager-grid" style="margin-top:16px">
+    <section class="card"><h4>Campaign planner</h4><p class="muted">Record campaigns and their goals. Campaign entries are saved in this browser.</p>
+      <div class="field"><label>Campaign name</label><input id="mmCampaignName" type="text" placeholder="e.g. December website promotion"></div>
+      <div class="field"><label>Channel</label><select id="mmCampaignChannel"><option>Social media</option><option>Email</option><option>Search advertising</option><option>Referral</option><option>Other</option></select></div>
+      <div class="field"><label>Campaign goal</label><input id="mmCampaignGoal" type="text" placeholder="e.g. Generate 30 enquiries"></div>
+      <button class="btn small" id="mmCampaignAdd">Add campaign</button><div id="mmCampaignList" style="margin-top:12px"></div>
+    </section>
+    <section class="card"><h4>Lead follow-up</h4><p class="muted">Add prospects and keep their follow-up status up to date.</p>
+      <div class="field"><label>Prospect / business</label><input id="mmLeadName" type="text" placeholder="Business name"></div>
+      <div class="field"><label>Contact details</label><input id="mmLeadContact" type="text" placeholder="Email or phone"></div>
+      <div class="field"><label>Interested service</label><input id="mmLeadService" type="text" placeholder="Website, marketing…"></div>
+      <button class="btn small" id="mmLeadAdd">Add prospect</button><div id="mmLeadList" style="margin-top:12px"></div>
+    </section>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="flexrow"><h4>Marketing performance snapshot</h4><button class="btn small secondary" id="mmExport">Export leads &amp; campaigns</button></div><p class="muted">Use the executive dashboard and analytics tabs for the complete sales and customer reports.</p><div id="mmSummary" class="notice-panel">Marketing metrics will appear when the admin data connection is ready.</div></div>
+</div>
+
+<div class="tabview" data-atabview="staff">
+            <h3>Staff Approvals &amp; Performance</h3>
+            <div class="card"><h4>Pending approval</h4><div id="stPending"></div></div>
+            <div class="card" style="margin-top:20px;"><h4>Roster, effort &amp; salary</h4><p class="muted">Suggested salary = $200 base + 10% of delivered sales + $2 per code snippet. Effort score = 10 per delivered order + 3 per active order + 2 per snippet.</p>
+              <div style="overflow-x:auto"><table><thead><tr><th>Staff</th><th>Languages</th><th>Delivered</th><th>Sales</th><th>Snippets</th><th>Effort</th><th>Salary</th><th>Last active</th><th>Employment</th></tr></thead><tbody id="stRoster"></tbody></table></div></div>
+          </div>
+
+          <div class="tabview" data-atabview="account">
+            <h3>Company Account</h3>
+            <div class="grid grid-3">
+              <div class="card"><span class="tag">Available Balance</span><h2 id="acBalance" style="margin-top:8px;color:var(--gold);">$0</h2></div>
+              <div class="card"><span class="tag">Total Sales</span><h2 id="acSales" style="margin-top:8px;">$0</h2></div>
+              <div class="card"><span class="tag">Total Withdrawn</span><h2 id="acWithdrawn" style="margin-top:8px;">$0</h2></div>
+            </div>
+            <div class="card" style="margin-top:20px;max-width:480px;">
+              <h3>Withdraw Funds</h3>
+              <div class="field"><label>Amount (USD)</label><input type="number" id="wdAmount" min="1" placeholder="0.00"></div>
+              <div class="field"><label>Destination (bank or mobile money)</label><input type="text" id="wdDest" placeholder="e.g. Mobile Money 07xx xxx xxx"></div>
+              <button class="btn" id="wdBtn" style="width:100%;">Withdraw</button>
+              <p class="muted" id="wdMsg" style="margin-top:10px;">Demo withdrawal — records the transaction; no real money moves.</p>
+            </div>
+            <div class="card" style="margin-top:20px;"><h3>Withdrawal History</h3>
+              <table><thead><tr><th>Date</th><th>Destination</th><th>Amount</th></tr></thead><tbody id="wdBody"><tr><td colspan="3" class="muted">No withdrawals yet.</td></tr></tbody></table>
+            </div>
+          </div>
+
+          <div class="tabview" data-atabview="messages">
+            <h3>Client Conversations</h3>
+            <div class="grid grid-2">
+              <div class="card"><div class="thread-list" id="adminThreadList"><p class="muted">No conversations yet.</p></div></div>
+              <div class="card">
+                <div class="chat-box" style="height:420px;">
+                  <div class="chat-msgs" id="adminChatMsgs"><p class="muted" style="padding:10px;">Select a conversation.</p></div>
+                  <div class="chat-input">
+                    <input type="text" id="adminChatInput" placeholder="Reply as Stylez Support..." disabled>
+                    <button class="btn small" id="adminChatSend" disabled>Send</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabview" data-atabview="sales"><div class="enterprise-head"><div><h3>Sales Overview</h3><p>Revenue performance, targets and sales activity</p></div><div class="head-actions"><button class="btn small secondary" data-export="sales">Export report</button></div></div><div class="grid grid-4"><div class="card kpi-card"><span class="tag">Gross Revenue</span><div class="kpi-value" id="salesGross">$0</div><span class="kpi-foot">All recorded orders</span></div><div class="card kpi-card"><span class="tag">Paid Orders</span><div class="kpi-value" id="salesPaid">0</div><span class="kpi-foot">Orders marked paid</span></div><div class="card kpi-card"><span class="tag">Average Order</span><div class="kpi-value" id="salesAverage">$0</div><span class="kpi-foot">Average order value</span></div><div class="card kpi-card"><span class="tag">Open Orders</span><div class="kpi-value" id="salesOpen">0</div><span class="kpi-foot">Not yet delivered</span></div></div><div class="card" style="margin-top:16px"><h3>Sales performance</h3><div id="salesBars" class="chart-placeholder"><span style="height:25%"></span><span style="height:48%"></span><span style="height:38%"></span><span style="height:70%"></span><span style="height:56%"></span><span style="height:88%"></span><span style="height:66%"></span></div></div></div>
+          <div class="tabview" data-atabview="deals"><h3>Deals Dashboard</h3><div class="grid grid-3"><div class="card kpi-card"><span class="tag">Open Deals</span><div class="kpi-value" id="dealOpen">0</div></div><div class="card kpi-card"><span class="tag">Won Deals</span><div class="kpi-value" id="dealWon">0</div></div><div class="card kpi-card"><span class="tag">Pipeline Value</span><div class="kpi-value" id="dealValue">$0</div></div></div><div class="card" style="margin-top:16px"><div class="flexrow"><h3>Deal register</h3><button class="btn small" id="addDeal">+ Add deal</button></div><div class="enterprise-table"><table><thead><tr><th>Deal</th><th>Client</th><th>Value</th><th>Stage</th><th>Owner</th></tr></thead><tbody id="dealRows"><tr><td colspan="5">No deals recorded yet.</td></tr></tbody></table></div></div></div>
+          <div class="tabview" data-atabview="leads"><h3>Leads Dashboard</h3><div class="grid grid-3"><div class="card kpi-card"><span class="tag">New Leads</span><div class="kpi-value" id="leadNew">0</div></div><div class="card kpi-card"><span class="tag">Contacted</span><div class="kpi-value" id="leadContacted">0</div></div><div class="card kpi-card"><span class="tag">Converted</span><div class="kpi-value" id="leadConverted">0</div></div></div><div class="card" style="margin-top:16px"><h3>Lead capture</h3><div class="grid grid-3"><div class="field"><label>Lead name</label><input id="leadName" placeholder="Contact name"></div><div class="field"><label>Email / phone</label><input id="leadContact" placeholder="Email or phone"></div><div class="field"><label>Interested service</label><input id="leadService" placeholder="Website, app, marketing..."></div></div><button class="btn small" id="saveLead">Save lead</button><div class="enterprise-table" style="margin-top:14px"><table><thead><tr><th>Name</th><th>Contact</th><th>Interest</th><th>Status</th></tr></thead><tbody id="leadRows"></tbody></table></div></div></div>
+          <div class="tabview" data-atabview="projects"><div class="flexrow"><h3>Project Dashboard</h3><button class="btn small" id="addProject">+ New project</button></div><div class="grid grid-3"><div class="card kpi-card"><span class="tag">Active Projects</span><div class="kpi-value" id="projectActive">0</div></div><div class="card kpi-card"><span class="tag">Completed</span><div class="kpi-value" id="projectDone">0</div></div><div class="card kpi-card"><span class="tag">At Risk</span><div class="kpi-value" id="projectRisk">0</div></div></div><div class="card" style="margin-top:16px"><h3>Project tracker</h3><div id="projectRows"></div></div></div>
+          <div class="tabview" data-atabview="revenue"><h3>Revenue Summary</h3><div class="grid grid-3"><div class="card kpi-card"><span class="tag">Total Sales</span><div class="kpi-value" id="revTotal">$0</div></div><div class="card kpi-card"><span class="tag">Collected</span><div class="kpi-value" id="revCollected">$0</div></div><div class="card kpi-card"><span class="tag">Outstanding</span><div class="kpi-value" id="revOutstanding">$0</div></div></div><div class="card" style="margin-top:16px"><h3>Income breakdown</h3><div id="revBreakdown"></div></div></div>
+          <div class="tabview" data-atabview="growth"><h3>Growth Dashboard</h3><div class="grid grid-2"><div class="card"><h3>Business growth indicators</h3><div class="hbar"><div class="flexrow"><span>Client acquisition</span><b id="growthClients">0</b></div><div class="hbar-track"><div class="hbar-fill" style="width:70%"></div></div></div><div class="hbar"><div class="flexrow"><span>Order completion</span><b id="growthCompletion">0%</b></div><div class="hbar-track"><div class="hbar-fill" id="growthCompletionBar" style="width:0%"></div></div></div><div class="hbar"><div class="flexrow"><span>Staff capacity</span><b id="growthStaff">0</b></div><div class="hbar-track"><div class="hbar-fill" style="width:55%"></div></div></div></div><div class="card"><h3>Growth actions</h3><p>Review lead conversion, delivery speed, repeat clients and monthly revenue trends.</p><button class="btn small" data-atab-jump="analytics">Open analytics</button></div></div></div>
+          <div class="tabview" data-atabview="pipeline"><h3>Sales Pipeline</h3><div class="module-grid"><div class="module-card"><div class="module-icon">🎯</div><h4>New lead</h4><p>Capture and qualify enquiries.</p></div><div class="module-card"><div class="module-icon">📞</div><h4>Contacted</h4><p>Record calls, emails and meetings.</p></div><div class="module-card"><div class="module-icon">📝</div><h4>Proposal sent</h4><p>Track quotes and decisions.</p></div><div class="module-card"><div class="module-icon">🤝</div><h4>Negotiation</h4><p>Follow up on active opportunities.</p></div><div class="module-card"><div class="module-icon">🏆</div><h4>Won</h4><p>Convert opportunities to projects.</p></div><div class="module-card"><div class="module-icon">⏸️</div><h4>Lost / paused</h4><p>Keep reasons for future analysis.</p></div></div></div>
+          <div class="tabview" data-atabview="proposals"><h3>Proposals &amp; Contracts</h3><div class="module-grid"><div class="module-card"><div class="module-icon">📄</div><h4>Proposal builder</h4><p>Create a scope, timeline, deliverables and quotation.</p><button class="quick-action" data-demo="Proposal draft created">Create proposal</button></div><div class="module-card"><div class="module-icon">✍️</div><h4>Contract register</h4><p>Track signed agreements and renewal dates.</p><button class="quick-action" data-demo="Contract register opened">Open contracts</button></div><div class="module-card"><div class="module-icon">📤</div><h4>Send for approval</h4><p>Route documents for internal review.</p><button class="quick-action" data-demo="Approval request prepared">Request approval</button></div></div></div>
+          <div class="tabview" data-atabview="estimations"><h3>Estimations &amp; Quotations</h3><div class="card" style="max-width:700px"><div class="grid grid-2"><div class="field"><label>Service</label><select id="quoteService"><option>Website development</option><option>Software configuration</option><option>Digital marketing</option><option>Mobile application</option><option>Branding and design</option><option>Support and maintenance</option></select></div><div class="field"><label>Estimated amount (USD)</label><input type="number" id="quoteAmount" min="0" placeholder="0"></div></div><div class="field"><label>Scope / notes</label><textarea id="quoteNotes" rows="3" placeholder="Describe deliverables and timeline"></textarea></div><button class="btn small" id="makeQuote">Generate estimate</button><p id="quoteResult" class="muted" style="margin-top:12px"></p></div></div>
+          <div class="tabview" data-atabview="invoices"><h3>Invoice Centre</h3><div class="grid grid-4"><div class="card kpi-card"><span class="tag">Receivables</span><div class="kpi-value" id="invReceivable">$0</div></div><div class="card kpi-card"><span class="tag">Paid</span><div class="kpi-value" id="invPaid">$0</div></div><div class="card kpi-card"><span class="tag">Unpaid</span><div class="kpi-value" id="invUnpaid">$0</div></div><div class="card kpi-card"><span class="tag">Overdue</span><div class="kpi-value" id="invOverdue">0</div></div></div><div class="grid grid-3" style="margin-top:16px"><div class="card"><h4>Paid trend</h4><div class="chart-placeholder"><span style="height:40%"></span><span style="height:58%"></span><span style="height:48%"></span><span style="height:82%"></span><span style="height:66%"></span><span style="height:92%"></span></div></div><div class="card"><h4>Unpaid trend</h4><div class="chart-placeholder"><span style="height:80%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:42%"></span><span style="height:35%"></span><span style="height:20%"></span></div></div><div class="card"><h4>Overdue trend</h4><div class="chart-placeholder"><span style="height:25%"></span><span style="height:34%"></span><span style="height:28%"></span><span style="height:46%"></span><span style="height:22%"></span><span style="height:14%"></span></div></div></div><div class="card" style="margin-top:16px"><div class="enterprise-toolbar"><input id="invoiceSearch" type="text" placeholder="Search invoice or client..."><div class="chips" style="margin:0"><button class="chip active" data-invfilter="All">All</button><button class="chip" data-invfilter="Paid">Paid</button><button class="chip" data-invfilter="Unpaid">Unpaid</button></div><button class="btn small" id="invoiceDownload">Download CSV</button></div><div class="enterprise-table"><table><thead><tr><th>Invoice ID</th><th>Client</th><th>Created</th><th>Due date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="invoiceRows"></tbody></table></div></div></div>
+          <div class="tabview" data-atabview="analytics"><h3>Analytics &amp; Report Generator</h3><div class="module-grid"><div class="module-card"><div class="module-icon">📊</div><h4>Executive report</h4><p>Clients, orders, revenue and delivery summary.</p><button class="quick-action" data-report="executive">Generate report</button></div><div class="module-card"><div class="module-icon">💵</div><h4>Financial report</h4><p>Paid, unpaid, outstanding and withdrawals.</p><button class="quick-action" data-report="financial">Generate report</button></div><div class="module-card"><div class="module-icon">👥</div><h4>Staff performance</h4><p>Workload, completed orders and effort.</p><button class="quick-action" data-report="staff">Generate report</button></div></div><p class="muted" id="reportResult" style="margin-top:14px"></p></div>
+          <div class="tabview" data-atabview="activities"><h3>Activities &amp; Audit Logs</h3><p>Important account actions and operational events.</p><div class="card" id="activityFeed"><div class="est-row"><span>Admin dashboard opened</span><span class="muted">Current session</span></div><div class="est-row"><span>System ready</span><span class="muted">Audit feed</span></div></div></div>
+          <div class="tabview" data-atabview="documents"><h3>Document Centre</h3><div class="card"><div class="field"><label>Upload document</label><input type="file" id="documentUpload" multiple></div><p class="muted">Demo interface: selected file names are listed locally. Connect secure cloud storage before using for company records.</p><div id="documentList" class="muted">No files selected.</div></div></div>
+          <div class="tabview" data-atabview="appointments"><h3>Appointments &amp; Calendar</h3><div class="card"><div class="grid grid-3"><div class="field"><label>Client / attendee</label><input id="apptName" placeholder="Name"></div><div class="field"><label>Date &amp; time</label><input id="apptDate" type="datetime-local"></div><div class="field"><label>Meeting type</label><select id="apptType"><option>Consultation</option><option>Project review</option><option>Support meeting</option><option>Sales call</option></select></div></div><button class="btn small" id="saveAppt">Book appointment</button><div id="appointmentList" style="margin-top:14px"></div></div></div>
+          <div class="tabview" data-atabview="integrations"><h3>Connected Apps &amp; Integrations</h3><div class="module-grid"><div class="module-card"><div class="module-icon">💬</div><h4>WhatsApp</h4><p>Customer conversations</p><button class="quick-action" data-demo="WhatsApp integration setup">Configure</button></div><div class="module-card"><div class="module-icon">✉️</div><h4>Email</h4><p>Invoices and notifications</p><button class="quick-action" data-demo="Email integration setup">Configure</button></div><div class="module-card"><div class="module-icon">📅</div><h4>Calendar</h4><p>Appointments and reminders</p><button class="quick-action" data-demo="Calendar integration setup">Configure</button></div><div class="module-card"><div class="module-icon">☁️</div><h4>Cloud storage</h4><p>Secure documents</p><button class="quick-action" data-demo="Cloud storage integration setup">Configure</button></div><div class="module-card"><div class="module-icon">💳</div><h4>Payments</h4><p>Payment provider connection</p><button class="quick-action" data-demo="Payment integration setup">Configure</button></div><div class="module-card"><div class="module-icon">🔗</div><h4>API connections</h4><p>Connect external systems</p><button class="quick-action" data-demo="API integration setup">Configure</button></div></div><p class="muted" style="margin-top:12px">Connectors require credentials and explicit setup before live data can sync.</p></div>
+          <div class="tabview" data-atabview="security"><h3>Security &amp; System Settings</h3><div class="module-grid"><div class="module-card"><div class="module-icon">🔐</div><h4>Role-based access</h4><p>Limit finance, HR and administrator permissions by role.</p></div><div class="module-card"><div class="module-icon">📨</div><h4>Email verification</h4><p>Verify account ownership and support password resets.</p></div><div class="module-card"><div class="module-icon">🛡️</div><h4>Two-factor authentication</h4><p>Add a second verification step for sensitive accounts.</p></div><div class="module-card"><div class="module-icon">⏱️</div><h4>Session expiry</h4><p>Automatically end inactive sessions.</p></div><div class="module-card"><div class="module-icon">💾</div><h4>Database backups</h4><p>Schedule encrypted backups and test recovery.</p></div><div class="module-card"><div class="module-icon">📜</div><h4>Audit trail</h4><p>Record administrator actions and permission changes.</p></div></div><div class="card" style="margin-top:16px"><h4>System checklist</h4><p>Use a production authentication provider, server-side authorization, encrypted storage, secure file validation and monitored backups before going live.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer"><div class="brandline">STYLEZ TECHNOLOGIES</div><small>© <span id="yr3"></span> Stylez Technologies. Gold-standard digital craftsmanship.</small></div>
+  </div>
+</div>
+
+<!-- ============ STAFF PORTAL ============ -->
+<div class="page" id="page-staff">
+  <div class="wrap">
+    <div id="staffAuth" class="auth-wrap">
+      <div class="tab-switch"><button id="stTabLogin" class="active">Staff Log In</button><button id="stTabSignup">Staff Sign Up</button></div>
+      <div class="card" id="stLoginCard">
+        <h3>Staff sign in</h3><p>Approved Stylez Technologies team members only.</p>
+        <div class="field"><label>Email</label><input type="email" id="stLoginEmail"></div>
+        <div class="field"><label>Password</label><input type="password" id="stLoginPass"></div>
+        <button class="btn" style="width:100%" id="stLoginBtn">Log In</button>
+        <p class="muted" id="stLoginMsg" style="margin-top:10px;"></p>
+      </div>
+      <div class="card hidden" id="stSignupCard">
+        <h3>Join the team</h3><p>An administrator must approve your application before you can log in.</p>
+        <div class="field"><label>Full Name</label><input type="text" id="stName"></div>
+        <div class="field"><label>Email</label><input type="email" id="stEmail"></div>
+        <div class="field"><label>Password</label><input type="password" id="stPass"></div>
+        <div class="grid grid-2"><div class="field"><label>Gender</label><select id="stGender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+        <div class="field"><label>Date of Birth</label><input type="date" id="stDob"></div></div>
+        <label>Coding languages you know</label>
+        <div class="langs" id="stLangs"></div>
+        <button class="btn" style="width:100%" id="stSignupBtn">Submit Application</button>
+        <p class="muted" id="stSignupMsg" style="margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <div id="staffDash" class="hidden">
+      <div class="welcome-banner"><div><h2 id="stWelcome"></h2><p id="stSub"></p></div><button class="btn dark" id="stLogout">Log Out</button></div>
+      <div class="portal-shell">
+        <div class="side-menu">
+          <div class="menu-caption">Workspace</div><button data-stab="staffhome" class="active">🏠 My Dashboard</button>
+          <button data-stab="orders">📦 Assigned Projects</button><button data-stab="tasks">☑️ My Tasks</button>
+          <button data-stab="calendar">📅 Calendar</button><button data-stab="code">💻 Coding Panel</button>
+          <div class="menu-caption">Performance</div><button data-stab="sales">📈 My Performance</button>
+          <button data-stab="notes">📝 Notes &amp; Documents</button><button data-stab="teamchat">💬 Team Messages</button>
+          <div class="menu-caption">Account</div><button data-stab="integrations">🔌 Integrations</button><button data-stab="profile">🪪 My Profile</button>
+          <button data-stab="settings">⚙️ Settings &amp; Security</button>
+        </div>
+        <div>
+          <div class="tabview active" data-stabview="orders">
+            <h3>Orders assigned to you</h3>
+            <div class="card"><table><thead><tr><th>Order</th><th>Client</th><th>Items</th><th>Value</th><th>Status</th></tr></thead><tbody id="stOrdersBody"></tbody></table></div>
+          </div>
+          <div class="tabview" data-stabview="code">
+            <h3>Coding Panel</h3>
+            <div class="card">
+              <div class="grid grid-2"><div class="field"><label>Language</label><select id="cdLang"></select></div><div class="field"><label>Order (optional)</label><select id="cdOrder"></select></div></div>
+              <textarea id="cdCode" rows="12" spellcheck="false" style="font-family:monospace;" placeholder="// write the code for the requested service"></textarea>
+              <div style="display:flex;gap:10px;margin:12px 0;"><button class="btn small" id="cdRun">▶ Run</button><button class="btn small secondary" id="cdSave">Save to order</button></div>
+              <pre id="cdOut" style="background:#000;color:var(--gold-bright);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap;margin:0;">Output appears here. Run works for JavaScript; other languages can be saved.</pre>
+            </div>
+          </div>
+          <div class="tabview" data-stabview="sales">
+            <h3>Sales accomplished</h3>
+            <div class="card"><h4>Delivered order value · last 7 days</h4><div id="stChart"></div><p class="muted" id="stTotals"></p></div>
+          </div>
+          <div class="tabview" data-stabview="profile">
+            <h3>Staff Profile</h3>
+            <div class="card" style="max-width:520px;" id="stProfile"></div>
+          </div>
+          <div class="tabview" data-stabview="staffhome"><div class="enterprise-head"><div><h3>My Workspace</h3><p>Your assigned work, progress and daily priorities</p></div><span class="status-live">Workspace active</span></div><div class="grid grid-4"><div class="card kpi-card"><span class="tag">Assigned orders</span><div class="kpi-value" id="stKpiOrders">0</div></div><div class="card kpi-card"><span class="tag">In progress</span><div class="kpi-value" id="stKpiProgress">0</div></div><div class="card kpi-card"><span class="tag">Delivered</span><div class="kpi-value" id="stKpiDelivered">0</div></div><div class="card kpi-card"><span class="tag">Code snippets</span><div class="kpi-value" id="stKpiSnips">0</div></div></div><div class="grid grid-2" style="margin-top:16px"><div class="card"><h3>Quick actions</h3><button class="quick-action" data-stab-jump="orders">View assigned work</button> <button class="quick-action" data-stab-jump="code">Open coding panel</button> <button class="quick-action" data-stab-jump="teamchat">Contact team</button></div><div class="card"><h3>Today's focus</h3><p>Review deadlines, update project status, save your work and communicate blockers early.</p><div class="hbar-track"><div class="hbar-fill" id="stProgressBar" style="width:0%"></div></div><p class="muted" id="stProgressText">No work assigned yet.</p></div></div></div>
+          <div class="tabview" data-stabview="tasks"><h3>My Tasks</h3><div class="card"><div class="field"><label>Add a task</label><div class="flexrow"><input id="staffTaskInput" placeholder="Enter task or reminder"><button class="btn small" id="staffTaskAdd">Add task</button></div></div><div id="staffTaskList"><p class="muted">No personal tasks yet.</p></div></div></div>
+          <div class="tabview" data-stabview="calendar"><h3>My Calendar</h3><div class="card"><div class="grid grid-2"><div class="field"><label>Event title</label><input id="staffEventTitle" placeholder="Team meeting / deadline"></div><div class="field"><label>Date and time</label><input id="staffEventDate" type="datetime-local"></div></div><button class="btn small" id="staffEventAdd">Add to calendar</button><div id="staffCalendarList" style="margin-top:14px"></div></div></div>
+          <div class="tabview" data-stabview="notes"><h3>Notes &amp; Documents</h3><div class="card"><div class="field"><label>Quick note</label><textarea id="staffNoteText" rows="4" placeholder="Project notes, handover details, meeting notes..."></textarea></div><button class="btn small" id="staffNoteSave">Save note</button><div id="staffNotesList" style="margin-top:14px"></div><div class="divider"></div><div class="field"><label>Attach reference files</label><input type="file" id="staffFiles" multiple></div><div id="staffFilesList" class="muted"></div></div></div>
+          <div class="tabview" data-stabview="teamchat"><h3>Team Messages</h3><div class="card"><p>Use the support conversation channel to coordinate with your administrator. Team chat can be connected to a shared messaging service.</p><div class="field"><label>Message to administrator</label><textarea id="staffTeamMessage" rows="3" placeholder="Write a team update..."></textarea></div><button class="btn small" id="staffTeamSend">Prepare message</button><p id="staffTeamMsg" class="muted"></p></div></div>
+          <div class="tabview" data-stabview="integrations"><h3>My Work Integrations</h3><div class="module-grid"><div class="module-card"><div class="module-icon">📁</div><h4>Documents</h4><p>Project file workspace</p></div><div class="module-card"><div class="module-icon">📅</div><h4>Calendar</h4><p>Deadlines and meetings</p></div><div class="module-card"><div class="module-icon">💬</div><h4>Team communication</h4><p>Updates and collaboration</p></div></div></div>
+          <div class="tabview" data-stabview="settings"><h3>Staff Settings &amp; Security</h3><div class="card"><p>Keep your account secure. Use a unique password, sign out on shared computers and contact an administrator if your access needs to change.</p><div class="est-row"><span>Account status</span><b class="status-pill good">Approved</b></div><div class="est-row"><span>Role</span><b>Staff member</b></div><div class="est-row"><span>Permissions</span><b>Assigned work only</b></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer"><div class="brandline">STYLEZ TECHNOLOGIES</div><small>© Stylez Technologies. Gold-standard digital craftsmanship.</small></div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3 style="margin:0;">Your Cart</h3><button class="icon-btn" id="closeCart">✕</button></div>
+  <div class="cart-items" id="cartItemsWrap"><p class="muted">Your cart is empty.</p></div>
+  <div class="cart-foot">
+    <div class="flexrow"><span class="muted">Subtotal</span><b id="cartSubtotal">$0</b></div>
+    <button class="btn" style="width:100%;margin-top:12px;" id="checkoutBtn">Proceed to Payment</button>
+  </div>
+</div>
+
+<!-- ============ PAYMENT MODAL ============ -->
+<div class="modal-back" id="payModal">
+  <div class="modal-box">
+    <h3>Secure Checkout</h3>
+    <p class="muted">Demo payment — no real charge is made.</p>
+    <div id="payFormWrap">
+      <div class="field"><label>Name on Card</label><input type="text" id="payName" placeholder="Jane Doe"></div>
+      <div class="field"><label>Card Number</label><input type="text" id="payCard" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+      <div class="grid grid-2">
+        <div class="field"><label>Expiry</label><input type="text" id="payExp" placeholder="MM/YY" maxlength="5"></div>
+        <div class="field"><label>CVV</label><input type="text" id="payCvv" placeholder="123" maxlength="4"></div>
+      </div>
+      <div class="flexrow" style="margin:14px 0;"><span class="muted">Total Due</span><b id="payTotal">$0</b></div>
+      <p class="muted" id="payMsg"></p>
+      <div style="display:flex;gap:10px;">
+        <button class="btn secondary" id="payCancel" style="flex:1;">Cancel</button>
+        <button class="btn" id="paySubmit" style="flex:1;">Pay Now</button>
+      </div>
+    </div>
+    <div id="paySuccessWrap" class="hidden" style="text-align:center;">
+      <div style="font-size:44px;">🎉</div>
+      <h3>Payment Successful</h3>
+      <p>Your order <b id="successOrderId"></b> has been placed. Our team will reach out shortly.</p>
+      <button class="btn" id="payDone" style="width:100%;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STYLEZ AI CONCIERGE ============ -->
+<button class="ai-fab" id="aiFab" title="Open Stylez AI Concierge">🤖</button>
+<div class="ai-panel" id="aiPanel">
+  <aside class="ai-sidebar"><div class="ai-brand"><span class="ai-brand-mark">🤖</span><span>AI Concierge <span style="color:#398cff">●</span></span></div>
+    <button class="ai-side-link active" data-ai-view="chat">◉ &nbsp; Chat</button><button class="ai-side-link" data-ai-view="dashboard">▦ &nbsp; Dashboard</button><button class="ai-side-link" data-ai-view="tasks">☑ &nbsp; Tasks</button><button class="ai-side-link" data-ai-view="calendar">▣ &nbsp; Calendar</button><button class="ai-side-link" data-ai-view="notes">▤ &nbsp; Notes</button><button class="ai-side-link" data-ai-view="integrations">♧ &nbsp; Integrations</button><button class="ai-side-link" data-ai-view="settings">⚙ &nbsp; Settings</button>
+    <div class="ai-side-bottom">Dark Mode &nbsp; <span style="color:#58a2ff">● ON</span><br><br><b>STYLEZ TECHNOLOGIES</b><br>AI workspace</div>
+  </aside>
+  <main class="ai-main"><div class="ai-main-top"><span style="font-size:12px;color:#9bb5d1">STYLEZ AI / <b style="color:#eaf3ff">CONCIERGE</b></span><button class="ai-close" id="aiClose">✕ Close</button></div>
+    <h2>Hello, <span id="aiHelloName">there!</span> 👋<br>How can I help you today?</h2><div class="ai-subtitle">Your intelligent workspace assistant for Stylez Technologies.</div>
+    <div class="ai-stage"><div class="ai-halo"></div><div class="ai-prompt-chip one">Create a content plan for this month</div><div class="ai-prompt-chip two">What services do you offer?</div><div class="ai-prompt-chip three">Summarize my project updates</div><div class="ai-prompt-chip four">Help me prepare a client email</div><div class="ai-robot"><div class="ai-robot-face"><span class="ai-eye"></span><span class="ai-eye"></span></div><div class="ai-mouth"></div></div></div>
+    <div class="ai-compose"><input type="text" id="aiInput" placeholder="Type your message here..." aria-label="Message Stylez AI"><button class="btn" id="aiSend" title="Send message">➤</button></div>
+    <div class="ai-shortcuts"><button data-ai-prompt="Search the Stylez Technologies services and pricing">⌕ Smart Search</button><button data-ai-prompt="Help me plan a professional image campaign">▧ Generate Image</button><button data-ai-prompt="Brainstorm ideas to grow Stylez Technologies">✧ Brainstorm</button><button data-ai-prompt="Give me a summary of my current workspace">••• More</button></div>
+    <div class="chat-msgs" id="aiMsgs"></div><div class="typing hidden" id="aiTyping">Stylez AI is thinking…</div>
+  </main>
+  <aside class="ai-right"><div class="ai-widget"><div class="ai-widget-head">Integrations <a data-ai-view="integrations">View all</a></div><div class="ai-integrations"><div class="ai-integration"><b>✣</b>Slack</div><div class="ai-integration"><b>◉</b>WhatsApp</div><div class="ai-integration"><b>✉</b>Gmail</div><div class="ai-integration"><b>▣</b>Notion</div><div class="ai-integration"><b>𝕏</b>Twitter</div><div class="ai-integration"><b>◎</b>Instagram</div><div class="ai-integration"><b>in</b>LinkedIn</div><div class="ai-integration"><b>＋</b>Add New</div></div></div>
+    <div class="ai-widget"><div class="ai-widget-head">Today's Tasks <a data-ai-view="tasks">View all</a></div><label class="ai-task"><input type="checkbox"> Team Standup <span style="margin-left:auto;color:#9fb3cc">10:00 AM</span></label><label class="ai-task"><input type="checkbox"> Review Marketing Plan <span style="margin-left:auto;color:#9fb3cc">01:00 PM</span></label><label class="ai-task"><input type="checkbox" checked> Client Presentation <span style="margin-left:auto;color:#9fb3cc">03:30 PM</span></label></div>
+    <div class="ai-widget"><div class="ai-widget-head">Productivity <span style="font-size:10px;color:#9fb3cc">This Week⌄</span></div><div class="ai-productivity"><div class="ai-ring"></div><div class="ai-metrics">Tasks Completed<br><b style="color:white;font-size:16px">24</b><br>Focus Time<br><b style="color:white;font-size:14px">18h 45m</b><br>Goals Achieved<br><b style="color:white;font-size:14px">6</b></div></div></div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STYLEZ TECHNOLOGIES — dashboard app
+   ============================================================ */
+document.getElementById('yr1').textContent = document.getElementById('yr2').textContent = document.getElementById('yr3').textContent = new Date().getFullYear();
+
+/* ---------- THEME ---------- */
+(function(){
+  const saved = localStorage.getItem('stylez_theme');
+  if(saved) document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : (cur === 'light' ? '' : 'dark');
+    if(next){ document.documentElement.setAttribute('data-theme', next); localStorage.setItem('stylez_theme', next); }
+    else { document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('stylez_theme'); }
+  });
+})();
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---------- PRODUCT CATALOG ---------- */
+const PRODUCTS = [
+  {id:'web-starter', cat:'Website Development', name:'Starter Website', price:499, unit:'one-time', emoji:'🌐', desc:'Up to 5 pages, mobile-responsive, contact form.'},
+  {id:'web-business', cat:'Website Development', name:'Business Website', price:1299, unit:'one-time', emoji:'💼', desc:'Up to 15 pages, CMS, SEO-ready structure.'},
+  {id:'web-ecom', cat:'Website Development', name:'E-Commerce Website', price:2499, unit:'one-time', emoji:'🛍️', desc:'Full online store with payments & inventory.'},
+  {id:'sw-basic', cat:'Software Configuration', name:'Basic Software Setup', price:199, unit:'one-time', emoji:'⚙️', desc:'Install & configure tools for your team.'},
+  {id:'sw-integration', cat:'Software Configuration', name:'System Integration', price:799, unit:'one-time', emoji:'🔗', desc:'Connect your apps, CRMs and data flows.'},
+  {id:'sw-custom', cat:'Software Configuration', name:'Custom Configuration', price:1499, unit:'starting at', emoji:'🧩', desc:'Bespoke software setup for complex needs.'},
+  {id:'mkt-seo', cat:'Digital Marketing', name:'SEO Starter Package', price:299, unit:'per month', emoji:'📈', desc:'On-page SEO, keyword strategy, reporting.'},
+  {id:'mkt-full', cat:'Digital Marketing', name:'Full Digital Marketing', price:699, unit:'per month', emoji:'🚀', desc:'SEO + social + paid ads managed end-to-end.'},
+  {id:'app-mobile', cat:'App Development', name:'Mobile App Development', price:3499, unit:'starting at', emoji:'📱', desc:'iOS & Android native or cross-platform apps.'},
+  {id:'brand-design', cat:'Branding', name:'Branding & Graphic Design', price:349, unit:'one-time', emoji:'🎨', desc:'Logo, brand kit, and visual identity.'},
+  {id:'support-plan', cat:'Support', name:'Maintenance & Support', price:149, unit:'per month', emoji:'🛠️', desc:'Ongoing updates, monitoring & support.'},
+  {id:'web-custom', cat:'Website Development', name:'Custom Web App', price:4999, unit:'starting at', emoji:'💻', desc:'Fully custom web application, built to spec.'}
+];
+PRODUCTS.forEach(p=>{ p.orig = p.price; p.price = Math.max(1, p.price - 10); });
+function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+const IMG_COL = {'Website Development':['#f0cd5f','#6b4e0a'],'Software Configuration':['#d4af37','#1a1405'],'Digital Marketing':['#e8c04a','#3a2d08'],'App Development':['#c9962f','#0d0a02'],'Branding':['#f0cd5f','#4a3608'],'Support':['#b8860b','#111008']};
+function imgFor(p){
+  const c = IMG_COL[p.cat] || ['#d4af37','#111'];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="330" cy="40" r="90" fill="${c[0]}" opacity=".18"/><circle cx="60" cy="190" r="70" fill="${c[0]}" opacity=".12"/><text x="200" y="120" font-size="70" text-anchor="middle">${p.emoji}</text><text x="200" y="172" font-size="16" text-anchor="middle" fill="${c[0]}" font-family="Georgia,serif" font-weight="bold">${p.name.replace(/&/g,'&amp;').toUpperCase()}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+function productCardHTML(p, withCart){
+  return `<div class="card product-card">
+    <img class="product-img" src="${imgFor(p)}" alt="${p.name}"><span class="pill off">$10 off</span>
+    <span class="tag">${p.cat}</span>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="product-price">${fmt(p.price)} <s class="muted" style="font-size:14px;">${fmt(p.orig)}</s> <small>${p.unit}</small></div>
+    <div class="product-foot">
+      ${withCart ? `<button class="btn small" data-add="${p.id}" style="width:100%;">Add to Cart</button>` : `<button class="btn small secondary" data-jump="portal" style="width:100%;">Sign in to order</button>`}
+    </div>
+  </div>`;
+}
+let pfCat = 'All', pfQ = '';
+const CATS = ['All', ...new Set(PRODUCTS.map(p=>p.cat))];
+function renderProducts(){
+  const list = PRODUCTS.filter(p=>(pfCat==='All'||p.cat===pfCat) && (!pfQ || (p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(pfQ)));
+  const empty = '<p class="muted">No services match your search.</p>';
+  document.getElementById('homeProductGrid').innerHTML = list.map(p=>productCardHTML(p,false)).join('') || empty;
+  document.getElementById('portalProductGrid').innerHTML = list.map(p=>productCardHTML(p,true)).join('') || empty;
+  document.querySelectorAll('.chips').forEach(c=>{ c.innerHTML = CATS.map(x=>`<button class="chip ${x===pfCat?'active':''}" data-cat="${x}">${x}</button>`).join(''); });
+  document.querySelectorAll('#homeProductGrid [data-jump="portal"]').forEach(b=>b.addEventListener('click', ()=>navTo('portal')));
+}
+document.body.addEventListener('click', e=>{ const c = e.target.closest('[data-cat]'); if(c){ pfCat = c.dataset.cat; renderProducts(); } });
+document.getElementById('pfSearch').addEventListener('input', e=>{ pfQ = e.target.value.toLowerCase(); renderProducts(); });
+renderProducts();
+
+/* ---------- NAV ---------- */
+function navTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active', a.dataset.nav===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  location.hash = id === 'home' ? '' : id;
+}
+document.querySelectorAll('[data-nav]').forEach(el=>{
+  el.addEventListener('click', (e)=>{ e.preventDefault(); navTo(el.dataset.nav); });
+});
+window.addEventListener('hashchange', ()=>{
+  const h = location.hash.replace('#','') || 'home';
+  if(['home','portal','admin','staff'].includes(h)) navTo(h);
+});
+(function initHash(){ const h = location.hash.replace('#',''); if(['portal','admin','staff'].includes(h)) navTo(h); })();
+
+/* ---------- CAPABILITIES ---------- */
+let dbNS = null, sampleNS = null, capReady = (async ()=>{
+  try{ dbNS = await claude.use('db'); }catch(e){ dbNS = null; }
+  if(!dbNS){ dbNS = makeLocalDb(); }
+  try{ sampleNS = await claude.use('sample'); }catch(e){ sampleNS = null; }
+})();
+
+/* Local fallback database (browser storage) used when the shared DB is unavailable */
+function makeLocalDb(){
+  const KEY = 'stylez_localdb';
+  const load = ()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } };
+  const save = d=>{ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} };
+  const listeners = [];
+  const notify = ()=>listeners.slice().forEach(f=>f());
+  window.addEventListener('storage', e=>{ if(e.key===KEY) notify(); });
+  const mkDoc = (id,data)=>({id, exists:true, data:()=>data});
+  function query(name, filters, lim){
+    function run(){
+      const col = load()[name] || {};
+      let docs = Object.keys(col).map(id=>mkDoc(id,col[id])).filter(d=>filters.every(([f,v])=>d.data()[f]===v));
+      if(lim) docs = docs.slice(0,lim);
+      return {docs, empty: docs.length===0};
+    }
+    return {
+      where(f,op,v){ return query(name, filters.concat([[f,v]]), lim); },
+      limit(n){ return query(name, filters, n); },
+      orderBy(){ return this; },
+      async get(){ return run(); },
+      onSnapshot(cb){ const fire = ()=>cb(run()); listeners.push(fire); setTimeout(fire,0); return ()=>{ const i = listeners.indexOf(fire); if(i>-1) listeners.splice(i,1); }; }
+    };
+  }
+  function docRef(n,id){
+    return {
+      id,
+      async get(){ const c = load()[n]||{}; return c[id] ? mkDoc(id,c[id]) : {exists:false, data:()=>null}; },
+      async set(data){ const d = load(); d[n] = d[n]||{}; d[n][id] = data; save(d); notify(); }
+    };
+  }
+  return {
+    collection(name){
+      const q = query(name, [], 0);
+      q.add = async (data)=>{ const d = load(); d[name] = d[name]||{}; const id = uid('doc'); d[name][id] = data; save(d); notify(); return {id}; };
+      q.doc = (id)=>docRef(name,id);
+      return q;
+    },
+    doc(path){ const [n,id] = path.split('/'); return docRef(n,id); }
+  };
+}
+
+/* ---------- LOCAL STATE ---------- */
+let currentClient = null; // {id,name,email,company}
+let cart = [];
+const unsubs = [];
+function clearSubs(){ unsubs.forEach(u=>{ try{u();}catch(e){} }); unsubs.length = 0; }
+
+function uid(prefix){ return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+function loadCart(){
+  if(!currentClient) { cart = []; return; }
+  try{ cart = JSON.parse(localStorage.getItem('stylez_cart_'+currentClient.id) || '[]'); }catch(e){ cart = []; }
+}
+function saveCart(){
+  if(!currentClient) return;
+  localStorage.setItem('stylez_cart_'+currentClient.id, JSON.stringify(cart));
+}
+
+/* ---------- AUTH: SIGNUP / LOGIN (client) ---------- */
+document.getElementById('tabLoginBtn').addEventListener('click', ()=>{
+  document.getElementById('tabLoginBtn').classList.add('active');
+  document.getElementById('tabSignupBtn').classList.remove('active');
+  document.getElementById('loginCard').classList.remove('hidden');
+  document.getElementById('signupCard').classList.add('hidden');
+});
+document.getElementById('tabSignupBtn').addEventListener('click', ()=>{
+  document.getElementById('tabSignupBtn').classList.add('active');
+  document.getElementById('tabLoginBtn').classList.remove('active');
+  document.getElementById('signupCard').classList.remove('hidden');
+  document.getElementById('loginCard').classList.add('hidden');
+});
+
+document.getElementById('signupSubmit').addEventListener('click', async ()=>{
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const company = document.getElementById('suCompany').value.trim();
+  const password = document.getElementById('suPassword').value;
+  const msg = document.getElementById('signupMsg');
+  if(!name || !email || !password){ msg.textContent = 'Please fill in name, email and password.'; msg.style.color='var(--danger)'; return; }
+  msg.textContent = 'Creating your account…'; msg.style.color='';
+  await capReady;
+  if(!dbNS){ msg.textContent = 'Signup requires this artifact to be opened inside your Claude organization.'; msg.style.color='var(--danger)'; return; }
+  try{
+    const existing = await dbNS.collection('clients').where('email','==',email).limit(1).get();
+    if(!existing.empty){ msg.textContent = 'An account with this email already exists — please log in.'; msg.style.color='var(--danger)'; return; }
+    const ref = await dbNS.collection('clients').add({ name, email, company, password, joinedAt: new Date().toISOString() });
+    const client = { id: ref.id, name, email, company };
+    localStorage.setItem('stylez_uid', client.id);
+    localStorage.setItem('stylez_uname', name);
+    localStorage.setItem('stylez_uemail', email);
+    setClient(client);
+    toast('Welcome to Stylez Technologies, '+name.split(' ')[0]+'!');
+  }catch(e){
+    msg.textContent = 'Something went wrong creating your account. Please try again.'; msg.style.color='var(--danger)';
+  }
+});
+
+document.getElementById('loginSubmit').addEventListener('click', async ()=>{
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  if(!email || !password){ msg.textContent = 'Enter your email and password.'; msg.style.color='var(--danger)'; return; }
+  msg.textContent = 'Signing in…'; msg.style.color='';
+  await capReady;
+  if(!dbNS){ msg.textContent = 'Login requires this artifact to be opened inside your Claude organization.'; msg.style.color='var(--danger)'; return; }
+  try{
+    const q = await dbNS.collection('clients').where('email','==',email).limit(5).get();
+    let found = null;
+    q.docs.forEach(d=>{ const data = d.data(); if(data.password === password) found = {id:d.id, ...data}; });
+    if(!found){ msg.textContent = 'Incorrect email or password.'; msg.style.color='var(--danger)'; return; }
+    localStorage.setItem('stylez_uid', found.id);
+    localStorage.setItem('stylez_uname', found.name);
+    localStorage.setItem('stylez_uemail', found.email);
+    setClient({id:found.id, name:found.name, email:found.email, company:found.company});
+    toast('Welcome back, '+found.name.split(' ')[0]+'!');
+  }catch(e){
+    msg.textContent = 'Something went wrong. Please try again.'; msg.style.color='var(--danger)';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  localStorage.removeItem('stylez_uid'); localStorage.removeItem('stylez_uname'); localStorage.removeItem('stylez_uemail');
+  currentClient = null; clearSubs();
+  document.getElementById('portalDash').classList.add('hidden');
+  document.getElementById('portalAuth').classList.remove('hidden');
+  updateCartUI();
+  toast('You have been logged out.');
+});
+
+function setClient(client){
+  currentClient = client;
+  document.getElementById('portalAuth').classList.add('hidden');
+  document.getElementById('portalDash').classList.remove('hidden');
+  document.getElementById('clientWelcome').textContent = greet() + ', ' + client.name.split(' ')[0] + '! 👋';
+  document.getElementById('clientSub').textContent = client.company ? client.company+' · '+client.email : client.email;
+  document.getElementById('ovName').textContent = client.name;
+  document.getElementById('ovEmail').textContent = client.email;
+  loadCart();
+  updateCartUI();
+  subscribeClientOrders();
+  subscribeClientMessages();
+  aiGreetClient();
+}
+
+/* auto-restore session */
+(async function restoreSession(){
+  await capReady;
+  const savedId = localStorage.getItem('stylez_uid');
+  if(savedId && dbNS){
+    try{
+      const snap = await dbNS.doc('clients/'+savedId).get();
+      if(snap.exists){ const d = snap.data(); setClient({id:savedId, name:d.name, email:d.email, company:d.company}); }
+    }catch(e){}
+  }
+})();
+
+/* ---------- CART ---------- */
+function updateCartUI(){
+  const count = cart.reduce((a,c)=>a+c.qty,0);
+  const cc = document.getElementById('cartCount');
+  if(count>0){ cc.textContent = count; cc.classList.remove('hidden'); } else cc.classList.add('hidden');
+  const wrap = document.getElementById('cartItemsWrap');
+  if(cart.length===0){ wrap.innerHTML = '<p class="muted">Your cart is empty.</p>'; }
+  else{
+    wrap.innerHTML = cart.map(ci=>{
+      const p = PRODUCTS.find(x=>x.id===ci.id);
+      return `<div class="cart-item">
+        <div>
+          <b>${p.name}</b><br><span class="muted">${fmt(p.price)} ${p.unit}</span>
+          <div class="qty-ctrl">
+            <button data-dec="${p.id}">−</button><span>${ci.qty}</span><button data-inc="${p.id}">+</button>
+            <button data-rm="${p.id}" style="margin-left:8px;color:var(--danger);border-color:var(--danger);">Remove</button>
+          </div>
+        </div>
+        <b>${fmt(p.price*ci.qty)}</b>
+      </div>`;
+    }).join('');
+  }
+  const subtotal = cart.reduce((a,c)=>{ const p = PRODUCTS.find(x=>x.id===c.id); return a + p.price*c.qty; },0);
+  document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+  document.getElementById('checkoutBtn').disabled = cart.length===0;
+  if(currentClient){
+    document.getElementById('ovCartCount').textContent = count + (count===1?' item':' items');
+  }
+  saveCart();
+}
+document.body.addEventListener('click', (e)=>{
+  const add = e.target.closest('[data-add]');
+  if(add){
+    if(!currentClient){ navTo('portal'); toast('Please log in to add items to your cart.'); return; }
+    const id = add.dataset.add;
+    const existing = cart.find(c=>c.id===id);
+    if(existing) existing.qty++; else cart.push({id, qty:1});
+    updateCartUI();
+    toast('Added to cart!');
+    return;
+  }
+  const inc = e.target.closest('[data-inc]'); if(inc){ cart.find(c=>c.id===inc.dataset.inc).qty++; updateCartUI(); return; }
+  const dec = e.target.closest('[data-dec]'); if(dec){ const it = cart.find(c=>c.id===dec.dataset.dec); it.qty = Math.max(1,it.qty-1); updateCartUI(); return; }
+  const rm = e.target.closest('[data-rm]'); if(rm){ cart = cart.filter(c=>c.id!==rm.dataset.rm); updateCartUI(); return; }
+  const jump = e.target.closest('[data-jump]'); if(jump && jump.dataset.jump !== 'portal'){
+    navTo('portal');
+    if(currentClient) setTimeout(()=>switchTab(jump.dataset.jump),50);
+  }
+});
+
+document.getElementById('cartBtn').addEventListener('click', ()=>{ document.getElementById('cartDrawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); });
+document.getElementById('closeCart').addEventListener('click', closeCart);
+document.getElementById('overlay').addEventListener('click', closeCart);
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+/* ---------- CHECKOUT / PAYMENT (simulated) ---------- */
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(!currentClient){ toast('Please log in first.'); return; }
+  const subtotal = cart.reduce((a,c)=>{ const p = PRODUCTS.find(x=>x.id===c.id); return a + p.price*c.qty; },0);
+  document.getElementById('payTotal').textContent = fmt(subtotal);
+  document.getElementById('payFormWrap').classList.remove('hidden');
+  document.getElementById('paySuccessWrap').classList.add('hidden');
+  document.getElementById('payMsg').textContent = '';
+  document.getElementById('payModal').classList.add('open');
+});
+document.getElementById('payCancel').addEventListener('click', ()=>document.getElementById('payModal').classList.remove('open'));
+document.getElementById('payCard').addEventListener('input', (e)=>{
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+});
+document.getElementById('payExp').addEventListener('input', (e)=>{
+  let v = e.target.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2);
+  e.target.value = v;
+});
+document.getElementById('paySubmit').addEventListener('click', async ()=>{
+  const name = document.getElementById('payName').value.trim();
+  const card = document.getElementById('payCard').value.replace(/\s/g,'');
+  const exp = document.getElementById('payExp').value.trim();
+  const cvv = document.getElementById('payCvv').value.trim();
+  const msg = document.getElementById('payMsg');
+  if(!name || card.length<15 || !/^\d{2}\/\d{2}$/.test(exp) || cvv.length<3){
+    msg.textContent = 'Please fill in valid payment details.'; msg.style.color='var(--danger)'; return;
+  }
+  msg.style.color=''; msg.textContent = 'Processing payment…';
+  document.getElementById('paySubmit').disabled = true;
+  await new Promise(r=>setTimeout(r,1400));
+  const items = cart.map(c=>{ const p = PRODUCTS.find(x=>x.id===c.id); return {id:p.id, name:p.name, price:p.price, qty:c.qty}; });
+  const total = items.reduce((a,i)=>a+i.price*i.qty,0);
+  const orderId = uid('ORD').toUpperCase();
+  await capReady;
+  try{
+    if(dbNS){
+      await dbNS.collection('orders').doc(orderId).set({
+        clientId: currentClient.id, clientName: currentClient.name, clientEmail: currentClient.email,
+        items, total, status:'Paid', createdAt: new Date().toISOString()
+      });
+    }
+  }catch(e){}
+  cart = []; updateCartUI();
+  document.getElementById('payFormWrap').classList.add('hidden');
+  document.getElementById('paySuccessWrap').classList.remove('hidden');
+  document.getElementById('successOrderId').textContent = '#'+orderId;
+  document.getElementById('paySubmit').disabled = false;
+});
+document.getElementById('payDone').addEventListener('click', ()=>{ document.getElementById('payModal').classList.remove('open'); closeCart(); });
+
+/* ---------- CLIENT SIDE TABS ---------- */
+document.querySelectorAll('.side-menu button[data-tab]').forEach(btn=>{
+  btn.addEventListener('click', ()=>switchTab(btn.dataset.tab));
+});
+function switchTab(name){
+  document.querySelectorAll('.side-menu button[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('#portalDash .tabview').forEach(v=>v.classList.toggle('active', v.dataset.tabview===name));
+  if(name==='calculator'){ if(!calcClientBuilt){ buildCalculator('calcClient'); calcClientBuilt = true; } buildEstimator(); }
+  if(name==='delivery') buildDelivery();
+  if(name==='profile') fillProfile();
+}
+
+/* ---------- CLIENT ORDERS ---------- */
+function subscribeClientOrders(){
+  if(!dbNS || !currentClient) return;
+  const un = dbNS.collection('orders').where('clientId','==',currentClient.id).onSnapshot(snap=>{
+    const docs = snap.docs.slice().sort((a,b)=> (b.data().createdAt||'').localeCompare(a.data().createdAt||''));
+    document.getElementById('ovOrderCount').textContent = docs.length + (docs.length===1?' order':' orders');
+    const spent = docs.reduce((a,d)=>a+(d.data().total||0),0);
+    document.getElementById('ovSpent').textContent = fmt(spent);
+    const wrap = document.getElementById('clientOrdersWrap');
+    if(docs.length===0){ wrap.innerHTML = '<p class="muted">No orders yet — items you purchase will appear here.</p>'; return; }
+    wrap.innerHTML = `<div class="card"><table><thead><tr><th>Order</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>` +
+      docs.map(d=>{ const o = d.data(); return `<tr><td>#${d.id}</td><td>${o.items.map(i=>i.name+' ×'+i.qty).join(', ')}</td><td>${fmt(o.total)}</td><td>${o.status}</td><td>${new Date(o.createdAt).toLocaleDateString()}</td></tr>`; }).join('') +
+      `</tbody></table></div>`;
+  }, ()=>{});
+  unsubs.push(un);
+}
+
+/* ---------- CLIENT <-> SUPPORT MESSAGES ---------- */
+function subscribeClientMessages(){
+  if(!dbNS || !currentClient) return;
+  const un = dbNS.collection('messages').where('clientId','==',currentClient.id).onSnapshot(snap=>{
+    const docs = snap.docs.slice().sort((a,b)=> (a.data().createdAt||'').localeCompare(b.data().createdAt||''));
+    const wrap = document.getElementById('clientChatMsgs');
+    if(docs.length===0){ wrap.innerHTML = '<p class="muted" style="padding:10px;">Say hello to the Stylez Technologies team!</p>'; return; }
+    wrap.innerHTML = docs.map(d=>{ const m = d.data(); const mine = m.sender==='client';
+      return `<div class="msg ${mine?'me':'them'}">${escapeHtml(m.text)}<small>${mine?'You':'Stylez Support'} · ${new Date(m.createdAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</small></div>`; }).join('');
+    wrap.scrollTop = wrap.scrollHeight;
+  }, ()=>{});
+  unsubs.push(un);
+}
+document.getElementById('clientChatSend').addEventListener('click', sendClientMsg);
+document.getElementById('clientChatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendClientMsg(); });
+async function sendClientMsg(){
+  const input = document.getElementById('clientChatInput');
+  const text = input.value.trim();
+  if(!text || !currentClient) return;
+  input.value = '';
+  await capReady;
+  if(!dbNS){ toast('Messaging needs to be opened inside your organization.'); return; }
+  try{
+    await dbNS.collection('messages').add({ clientId: currentClient.id, clientName: currentClient.name, sender:'client', text, createdAt: new Date().toISOString() });
+  }catch(e){ toast('Message failed to send.'); }
+}
+
+/* ---------- ADMIN ---------- */
+document.getElementById('adminLoginBtn').addEventListener('click', ()=>{
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  const msg = document.getElementById('adminMsg');
+  if(u==='admin' && p==='Stylez@2026'){
+    document.getElementById('adminAuth').classList.add('hidden');
+    document.getElementById('adminDash').classList.remove('hidden');
+    sessionStorage.setItem('stylez_admin','1');
+    if('Notification' in window && Notification.permission==='default') Notification.requestPermission().catch(()=>{});
+    subscribeAdminData();
+    toast('Welcome to the Admin Dashboard.');
+  } else { msg.textContent = 'Invalid admin credentials.'; msg.style.color='var(--danger)'; }
+});
+document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+  sessionStorage.removeItem('stylez_admin');
+  document.getElementById('adminDash').classList.add('hidden');
+  document.getElementById('adminAuth').classList.remove('hidden');
+});
+(function restoreAdmin(){ if(sessionStorage.getItem('stylez_admin')==='1'){ document.getElementById('adminAuth').classList.add('hidden'); document.getElementById('adminDash').classList.remove('hidden'); capReady.then(subscribeAdminData); } })();
+
+document.querySelectorAll('.side-menu button[data-atab]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.side-menu button[data-atab]').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('#adminDash .tabview').forEach(v=>v.classList.toggle('active', v.dataset.atabview===btn.dataset.atab));
+  });
+});
+
+let adminMsgsAll = [];
+let activeThreadId = null;
+function subscribeAdminData(){
+  if(!dbNS) { toast('Live data requires this artifact to be opened inside your organization.'); return; }
+  const un1 = dbNS.collection('clients').onSnapshot(snap=>{
+    const docs = snap.docs.slice().sort((a,b)=> (b.data().joinedAt||'').localeCompare(a.data().joinedAt||''));
+    document.getElementById('statClients').textContent = docs.length;
+    document.getElementById('mkClients').textContent = docs.length;
+    renderSignupChart(docs);
+    const list = document.getElementById('mkSignupList');
+    list.innerHTML = docs.length===0 ? '<p class="muted">Waiting for signups…</p>' : docs.slice(0,8).map(d=>{ const c=d.data();
+      return `<div class="flexrow" style="padding:9px 0;border-bottom:1px solid var(--border);"><div><b>${escapeHtml(c.name)}</b><br><span class="muted">${escapeHtml(c.email)}</span></div><span class="tag">${new Date(c.joinedAt).toLocaleDateString()}</span></div>`; }).join('');
+    const tbody = document.getElementById('clientsTableBody');
+    tbody.innerHTML = docs.length===0 ? '<tr><td colspan="4" class="muted">No clients yet.</td></tr>' : docs.map(d=>{ const c=d.data();
+      return `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.email)}</td><td>${escapeHtml(c.company||'—')}</td><td>${new Date(c.joinedAt).toLocaleDateString()}</td></tr>`; }).join('');
+  }, ()=>{});
+  unsubs.push(un1);
+
+  const un2 = dbNS.collection('orders').onSnapshot(snap=>{
+    const docs = snap.docs.slice().sort((a,b)=> (b.data().createdAt||'').localeCompare(a.data().createdAt||''));
+    document.getElementById('statOrders').textContent = docs.length;
+    document.getElementById('mkOrders').textContent = docs.length;
+    const revenue = docs.reduce((a,d)=>a+(d.data().total||0),0);
+    document.getElementById('mkRevenue').textContent = fmt(revenue);
+    renderRevenueChart(docs); totalRevenue = revenue; renderSalesGrowth(docs); updateBalance();
+    ordersCache = docs; setTimeout(renderAdminOrders, 0); notifyNewOrders(docs);
+    const tbody = document.getElementById('ordersTableBody');
+    tbody.innerHTML = docs.length===0 ? '<tr><td colspan="5" class="muted">No orders yet.</td></tr>' : docs.map(d=>{ const o=d.data();
+      return `<tr><td>${escapeHtml(o.clientName)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty).join(', ')}</td><td>${fmt(o.total)}</td><td>${o.status}</td><td>${new Date(o.createdAt).toLocaleDateString()}</td></tr>`; }).join('');
+  }, ()=>{});
+  unsubs.push(un2);
+
+  const un3 = dbNS.collection('messages').onSnapshot(snap=>{
+    adminMsgsAll = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    document.getElementById('mkMessages').textContent = adminMsgsAll.length;
+    renderAdminThreads();
+  }, ()=>{});
+  unsubs.push(un3);
+
+  const un4 = dbNS.collection('withdrawals').onSnapshot(snap=>{
+    const docs = snap.docs.slice().sort((a,b)=> (b.data().createdAt||'').localeCompare(a.data().createdAt||''));
+    totalWithdrawn = docs.reduce((a,d)=>a+(d.data().amount||0),0);
+    updateBalance();
+    document.getElementById('wdBody').innerHTML = docs.length===0 ? '<tr><td colspan="3" class="muted">No withdrawals yet.</td></tr>' : docs.map(d=>{ const w = d.data(); return `<tr><td>${new Date(w.createdAt).toLocaleString()}</td><td>${escapeHtml(w.dest||'')}</td><td>${fmt(w.amount)}</td></tr>`; }).join('');
+  }, ()=>{});
+  unsubs.push(un4);
+
+  unsubs.push(dbNS.collection('staff').onSnapshot(snap=>{ staffList = snap.docs.map(d=>Object.assign({id:d.id}, d.data())); renderStaffAdmin(); renderAdminOrders(); }, ()=>{}));
+  unsubs.push(dbNS.collection('snippets').onSnapshot(snap=>{ snipCache = snap.docs.map(d=>d.data()); renderStaffAdmin(); }, ()=>{}));
+}
+
+function renderAdminThreads(){
+  const byClient = {};
+  adminMsgsAll.forEach(m=>{ (byClient[m.clientId] = byClient[m.clientId] || []).push(m); });
+  const list = document.getElementById('adminThreadList');
+  const ids = Object.keys(byClient);
+  if(ids.length===0){ list.innerHTML = '<p class="muted">No conversations yet.</p>'; return; }
+  list.innerHTML = ids.map(cid=>{
+    const msgs = byClient[cid].slice().sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+    const last = msgs[msgs.length-1];
+    return `<div class="thread-item ${cid===activeThreadId?'active':''}" data-thread="${cid}"><b>${escapeHtml(last.clientName)}</b><span>${escapeHtml(last.text.slice(0,40))}</span></div>`;
+  }).join('');
+  list.querySelectorAll('[data-thread]').forEach(el=>el.addEventListener('click', ()=>openThread(el.dataset.thread)));
+  if(activeThreadId) openThread(activeThreadId);
+}
+function openThread(cid){
+  activeThreadId = cid;
+  document.querySelectorAll('#adminThreadList .thread-item').forEach(el=>el.classList.toggle('active', el.dataset.thread===cid));
+  const msgs = adminMsgsAll.filter(m=>m.clientId===cid).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+  const wrap = document.getElementById('adminChatMsgs');
+  wrap.innerHTML = msgs.map(m=>{ const mine = m.sender==='admin';
+    return `<div class="msg ${mine?'me':'them'}">${escapeHtml(m.text)}<small>${mine?'Stylez Support':escapeHtml(m.clientName)} · ${new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`; }).join('');
+  wrap.scrollTop = wrap.scrollHeight;
+  document.getElementById('adminChatInput').disabled = false;
+  document.getElementById('adminChatSend').disabled = false;
+}
+document.getElementById('adminChatSend').addEventListener('click', sendAdminMsg);
+document.getElementById('adminChatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendAdminMsg(); });
+async function sendAdminMsg(){
+  const input = document.getElementById('adminChatInput');
+  const text = input.value.trim();
+  if(!text || !activeThreadId || !dbNS) return;
+  input.value = '';
+  const clientName = (adminMsgsAll.find(m=>m.clientId===activeThreadId) || {}).clientName || 'Client';
+  try{
+    await dbNS.collection('messages').add({ clientId: activeThreadId, clientName, sender:'admin', text, createdAt: new Date().toISOString() });
+  }catch(e){ toast('Message failed to send.'); }
+}
+
+let totalRevenue = 0, totalWithdrawn = 0;
+function updateBalance(){
+  const set = (id,v)=>{ const e = document.getElementById(id); if(e) e.textContent = fmt(v); };
+  set('acBalance', totalRevenue - totalWithdrawn); set('acSales', totalRevenue); set('acWithdrawn', totalWithdrawn);
+}
+document.getElementById('wdBtn').addEventListener('click', async ()=>{
+  const amt = parseFloat(document.getElementById('wdAmount').value);
+  const dest = document.getElementById('wdDest').value.trim();
+  const msg = document.getElementById('wdMsg');
+  msg.style.color = 'var(--danger)';
+  if(!(amt>0)){ msg.textContent = 'Enter a valid amount.'; return; }
+  if(!dest){ msg.textContent = 'Enter a destination account.'; return; }
+  if(amt > totalRevenue - totalWithdrawn){ msg.textContent = 'Insufficient balance.'; return; }
+  try{
+    await dbNS.collection('withdrawals').add({ amount: amt, dest, createdAt: new Date().toISOString() });
+    document.getElementById('wdAmount').value = ''; document.getElementById('wdDest').value = '';
+    msg.style.color = 'var(--success)'; msg.textContent = 'Withdrawal of ' + fmt(amt) + ' recorded.';
+  }catch(e){ msg.textContent = 'Withdrawal failed. Try again.'; }
+});
+function renderSalesGrowth(docs){
+  const el = document.getElementById('mkChartGrowth'); if(!el) return;
+  const days = []; for(let i=13;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+  const day = d=>(d.data().createdAt||'').slice(0,10);
+  let run = docs.filter(d=>day(d)<days[0]).reduce((a,d)=>a+(d.data().total||0),0);
+  const pts = days.map(k=>{ run += docs.filter(d=>day(d)===k).reduce((a,d)=>a+(d.data().total||0),0); return run; });
+  const max = Math.max(1, ...pts), W = 600, H = 180;
+  const xy = pts.map((v,i)=>[20+i*(W-40)/13, H-20-(v/max)*(H-44)]);
+  const line = xy.map(p=>p.join(',')).join(' ');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><polygon points="20,${H-20} ${line} ${W-20},${H-20}" fill="rgba(212,175,55,.18)"/><polyline points="${line}" fill="none" stroke="var(--gold)" stroke-width="3"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--gold-bright)"/>`).join('')}<text x="20" y="14" font-size="12" fill="var(--text-dim)">Cumulative sales: ${fmt(pts[pts.length-1])}</text></svg><div class="flexrow muted"><span>${days[0].slice(5)}</span><span>${days[13].slice(5)}</span></div>`;
+}
+
+/* ---------- DELIVERY MAP + GPS ---------- */
+const PLACES = [['Kampala CBD',0.3136,32.5811],['Entebbe',0.0512,32.4637],['Jinja',0.4244,33.2041],['Mukono',0.3533,32.7553],['Wakiso',0.4044,32.4594],['Masaka',-0.3136,31.7413],['Mbarara',-0.6072,30.6545],['Gulu',2.7746,32.2990]];
+let gpsPos = null;
+function buildDelivery(){
+  const f = document.getElementById('dlFrom'), t = document.getElementById('dlTo');
+  if(!f.options.length){
+    const opts = PLACES.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('') + '<option value="gps">📡 My GPS location</option>';
+    f.innerHTML = opts; t.innerHTML = opts; t.value = '1';
+    f.onchange = t.onchange = drawRoute;
+    document.getElementById('dlGps').onclick = ()=>{
+      if(!navigator.geolocation){ toast('GPS is not supported here.'); return; }
+      navigator.geolocation.getCurrentPosition(pos=>{ gpsPos = ['My location', pos.coords.latitude, pos.coords.longitude]; f.value = 'gps'; drawRoute(); toast('Location found!'); }, ()=>toast('GPS blocked — allow location access in your browser.'), {enableHighAccuracy:true, timeout:10000});
+    };
+  }
+  drawRoute();
+}
+function placeCoord(v){ return v==='gps' ? gpsPos : PLACES[+v]; }
+function hav(a,b){ const r = x=>x*Math.PI/180; const dLa = r(b[1]-a[1]), dLo = r(b[2]-a[2]); const h = Math.sin(dLa/2)**2 + Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dLo/2)**2; return 2*6371*Math.asin(Math.sqrt(h)); }
+function drawRoute(){
+  const a = placeCoord(document.getElementById('dlFrom').value), b = placeCoord(document.getElementById('dlTo').value);
+  const info = document.getElementById('dlInfo'), map = document.getElementById('dlMap'), open = document.getElementById('dlOpen');
+  if(!a || !b){ info.textContent = 'Tap "Use my GPS location" first to set your position.'; map.innerHTML = ''; return; }
+  const km = hav(a,b)*1.3, mins = Math.round(km/45*60), fee = Math.round(3 + km*0.4);
+  info.innerHTML = `<b>${a[0]} → ${b[0]}</b><br>Distance: ~${km.toFixed(1)} km · ETA: ~${mins} min<br>Estimated delivery fee: <b>${fmt(fee)}</b><br><span style="font-size:11px;">Schematic map. Use the button below for live street navigation.</span>`;
+  open.href = `https://www.google.com/maps/dir/?api=1&origin=${a[1]},${a[2]}&destination=${b[1]},${b[2]}`;
+  document.getElementById('dlSatLink').href = `https://www.google.com/maps/@${b[1]},${b[2]},15z/data=!3m1!1e3`;
+  const all = PLACES.concat([a,b]), la = all.map(p=>p[1]), lo = all.map(p=>p[2]);
+  const minLa = Math.min(...la), maxLa = Math.max(...la), minLo = Math.min(...lo), maxLo = Math.max(...lo);
+  const X = p=>30+(p[2]-minLo)/((maxLo-minLo)||1)*360, Y = p=>310-(p[1]-minLa)/((maxLa-minLa)||1)*280;
+  const dots = PLACES.map(p=>`<circle cx="${X(p)}" cy="${Y(p)}" r="4" fill="${satOn?'#f0cd5f':'var(--border)'}"/><text x="${X(p)+7}" y="${Y(p)+4}" font-size="10" fill="${satOn?'#f3ecd9':'var(--text-dim)'}">${p[0]}</text>`).join('');
+  const grid = [1,2,3,4,5].map(i=>`<line x1="${i*70}" y1="0" x2="${i*70}" y2="340" stroke="var(--border)" stroke-width=".5"/><line x1="0" y1="${i*56}" x2="420" y2="${i*56}" stroke="var(--border)" stroke-width=".5"/>`).join('');
+  map.innerHTML = `<svg viewBox="0 0 420 340" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border)">${satLayer()}${grid}${dots}<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="var(--gold)" stroke-width="3" stroke-dasharray="8 5"/>${(watchId!==null||simIv)?`<circle cx="${X(a)}" cy="${Y(a)}" r="14" fill="var(--gold)" opacity=".3"><animate attributeName="r" values="9;24;9" dur="1.5s" repeatCount="indefinite"/></circle>`:''}<circle cx="${X(a)}" cy="${Y(a)}" r="9" fill="var(--gold)"/><text x="${X(a)}" y="${Y(a)+4}" font-size="11" text-anchor="middle" font-weight="bold" fill="#171004">A</text><circle cx="${X(b)}" cy="${Y(b)}" r="9" fill="var(--black)" stroke="var(--gold)" stroke-width="2"/><text x="${X(b)}" y="${Y(b)+4}" font-size="11" text-anchor="middle" font-weight="bold" fill="var(--gold-bright)">B</text></svg>`;
+}
+
+/* ---------- PROFILE SETTINGS ---------- */
+function fillProfile(){
+  if(!currentClient) return;
+  document.getElementById('profName').value = currentClient.name || '';
+  document.getElementById('profEmail').value = currentClient.email || '';
+  document.getElementById('profCompany').value = currentClient.company || '';
+  document.getElementById('profPhone').value = currentClient.phone || '';
+  document.getElementById('profPass').value = '';
+}
+document.getElementById('profSave').addEventListener('click', async ()=>{
+  const name = document.getElementById('profName').value.trim();
+  const email = document.getElementById('profEmail').value.trim().toLowerCase();
+  const company = document.getElementById('profCompany').value.trim();
+  const phone = document.getElementById('profPhone').value.trim();
+  const pass = document.getElementById('profPass').value;
+  const msg = document.getElementById('profMsg');
+  msg.style.color = 'var(--danger)';
+  if(!name || !email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){ msg.textContent = 'Enter a valid name and email address.'; return; }
+  try{
+    const duplicate = await dbNS.collection('clients').where('email','==',email).limit(2).get();
+    if(duplicate.docs.some(d=>d.id!==currentClient.id)){ msg.textContent='That email address is already in use.'; return; }
+    const ref = dbNS.collection('clients').doc(currentClient.id);
+    const snap = await ref.get();
+    const upd = Object.assign({}, snap.exists ? snap.data() : {}, {name, email, company, phone});
+    if(pass) upd.password = pass;
+    await ref.set(upd);
+    Object.assign(currentClient, {name, email, company, phone});
+    localStorage.setItem('stylez_uname', name);
+    document.getElementById('clientWelcome').textContent = greet() + ', ' + name.split(' ')[0] + '! 👋';
+    document.getElementById('ovName').textContent = name;
+    document.getElementById('ovEmail').textContent = email;
+    document.getElementById('clientSub').textContent = company ? company + ' · ' + email : email;
+    msg.style.color = 'var(--success)'; msg.textContent = 'Profile updated.';
+  }catch(e){ msg.textContent = 'Could not save changes. Try again.'; }
+});
+
+/* ---------- TIME GREETING ---------- */
+function greet(){ const h = new Date().getHours(); return h<12 ? 'Good morning' : h<17 ? 'Good afternoon' : 'Good evening'; }
+
+/* ---------- NEW ORDER BELL ---------- */
+let seenOrders = null, ordersCache = [], staffList = [], snipCache = [];
+function bell(){
+  try{
+    const c = new (window.AudioContext||window.webkitAudioContext)();
+    [880,1318,1760].forEach((f,i)=>{ const o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f; o.connect(g); g.connect(c.destination); const t = c.currentTime+i*.22; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+1.3); o.start(t); o.stop(t+1.4); });
+  }catch(e){}
+}
+function notifyNewOrders(docs){
+  const ids = new Set(docs.map(d=>d.id));
+  if(seenOrders){ docs.filter(d=>!seenOrders.has(d.id)).forEach(d=>{
+    const o=d.data(), message='New order from '+(o.clientName||'a client')+' · '+fmt(o.total);
+    bell(); toast('🔔 '+message);
+    if('Notification' in window && Notification.permission==='granted') new Notification('Stylez Technologies · New order',{body:message});
+  }); }
+  seenOrders = ids;
+}
+
+/* ---------- ADMIN: ORDERS, PROJECT BAR, STAFF ---------- */
+const STAGES = ['Paid','Assigned','In Progress','Delivered'];
+async function patchDoc(col, id, patch, cache){ const d = cache.find(x=>x.id===id); if(!d) return; await dbNS.collection(col).doc(id).set(Object.assign({}, d.data ? d.data() : d, patch)); }
+function renderAdminOrders(){
+  const tb = document.getElementById('ordersTableBody'); if(!tb) return;
+  const ok = staffList.filter(s=>s.status==='approved');
+  tb.innerHTML = ordersCache.length ? ordersCache.map(d=>{ const o = d.data(), st = o.status||'Paid';
+    return `<tr><td>${escapeHtml(o.clientName)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty).join(', ')}</td><td>${fmt(o.total)}</td><td><select data-oassign="${d.id}"><option value="">Unassigned</option>${ok.map(s=>`<option value="${s.id}" ${s.id===o.staffId?'selected':''}>${escapeHtml(s.name)}</option>`).join('')}</select></td><td>${st}<div class="hbar-track"><div class="hbar-fill" style="width:${(STAGES.indexOf(st)+1)*25}%"></div></div></td></tr>`; }).join('') : '<tr><td colspan="5" class="muted">No orders yet.</td></tr>';
+  const done = ordersCache.filter(d=>d.data().status==='Delivered').length, n = ordersCache.length;
+  const pm = document.getElementById('mkProject');
+  if(pm) pm.innerHTML = n ? `<div class="flexrow"><b>${done} of ${n} orders delivered</b><b style="color:var(--gold)">${Math.round(done/n*100)}%</b></div><div class="hbar-track" style="height:14px;margin:8px 0 14px;"><div class="hbar-fill" style="width:${done/n*100}%"></div></div>` + ordersCache.slice(0,6).map(d=>{ const o = d.data(), st = o.status||'Paid'; return `<div class="hbar"><div class="flexrow"><span>${escapeHtml(o.clientName)} · ${escapeHtml(o.items.map(i=>i.name).join(', ').slice(0,40))}</span><span class="tag">${st}</span></div><div class="hbar-track"><div class="hbar-fill" style="width:${(STAGES.indexOf(st)+1)*25}%"></div></div></div>`; }).join('') : '<p class="muted">Projects appear here when orders come in.</p>';
+}
+function renderStaffAdmin(){
+  const pend = document.getElementById('stPending'), ros = document.getElementById('stRoster'); if(!pend) return;
+  const pl = staffList.filter(s=>s.status==='pending');
+  pend.innerHTML = pl.length ? pl.map(s=>`<div class="flexrow" style="padding:10px 0;border-bottom:1px solid var(--border);"><div><b>${escapeHtml(s.name)}</b> <span class="tag">${escapeHtml(s.gender||'')}</span><br><span class="muted">${escapeHtml(s.email)} · DOB ${escapeHtml(s.dob||'')} · ${escapeHtml((s.langs||[]).join(', '))}</span></div><div style="display:flex;gap:8px;"><button class="btn small" data-approve="${s.id}">Approve</button><button class="btn small ghost" data-reject="${s.id}">Reject</button></div></div>`).join('') : '<p class="muted">No pending applications.</p>';
+  const ap = staffList.filter(s=>s.status==='approved');
+  ros.innerHTML = ap.length ? ap.map(s=>{
+    const mine = ordersCache.filter(d=>d.data().staffId===s.id), del = mine.filter(d=>d.data().status==='Delivered'), act = mine.length-del.length;
+    const sales = del.reduce((a,d)=>a+(d.data().total||0),0), sn = snipCache.filter(x=>x.staffId===s.id).length;
+    const activity = s.lastActive || s.lastSeen || s.updatedAt || s.createdAt || '';
+    const days = activity ? Math.floor((Date.now()-new Date(activity).getTime())/86400000) : null;
+    const dormant = days!==null && days>=30;
+    const activityLabel = days===null ? 'Not recorded' : days===0 ? 'Today' : `${days} day(s) ago`;
+    return `<tr><td><b>${escapeHtml(s.name)}</b><br><span class="muted">${escapeHtml(s.staffNo||'')}</span></td><td>${escapeHtml((s.langs||[]).join(', '))}</td><td>${del.length} / ${mine.length}</td><td>${fmt(sales)}</td><td>${sn}</td><td>${del.length*10+act*3+sn*2}</td><td><b style="color:var(--gold)">${fmt(Math.round(200+sales*.1+sn*2))}</b></td><td class="${dormant?'staff-dormant':''}">${activityLabel}${dormant?' · Dormant':''}</td><td><button class="btn small ghost staff-action" data-fire="${s.id}" data-staffname="${escapeHtml(s.name)}">Terminate</button></td></tr>`;
+  }).join('') : '<tr><td colspan="9" class="muted">No approved staff yet.</td></tr>';
+}
+document.body.addEventListener('change', async e=>{
+  const a = e.target.closest('[data-oassign]');
+  if(a && dbNS){ const s = staffList.find(x=>x.id===a.value), d = ordersCache.find(x=>x.id===a.dataset.oassign); if(!d) return; const st = d.data().status||'Paid';
+    await patchDoc('orders', a.dataset.oassign, {staffId:a.value, staffName: s?s.name:'', status: a.value ? (st==='Paid'?'Assigned':st) : 'Paid'}, ordersCache); toast(s ? 'Assigned to '+s.name : 'Unassigned'); return; }
+  const s2 = e.target.closest('[data-sst]');
+  if(s2 && dbNS){ await patchDoc('orders', s2.dataset.sst, {status:s2.value, deliveredAt: s2.value==='Delivered' ? new Date().toISOString() : ''}, staffOrders); toast('Order marked ' + s2.value); }
+});
+document.body.addEventListener('click', async e=>{
+  const ap = e.target.closest('[data-approve]');
+  if(ap && dbNS){ const no = 'STZ-' + (1001 + staffList.filter(s=>s.staffNo).length); await patchDoc('staff', ap.dataset.approve, {status:'approved', staffNo:no}, staffList); toast('Approved · ID ' + no); }
+  const rj = e.target.closest('[data-reject]');
+  if(rj && dbNS){ await patchDoc('staff', rj.dataset.reject, {status:'rejected'}, staffList); toast('Application rejected'); }
+  const fire = e.target.closest('[data-fire]');
+  if(fire && dbNS){
+    const person = staffList.find(x=>x.id===fire.dataset.fire);
+    if(!person) return;
+    if(!confirm(`Terminate ${person.name}'s staff access? They will no longer be able to sign in.`)) return;
+    await patchDoc('staff', fire.dataset.fire, {status:'terminated', terminatedAt:new Date().toISOString(), terminatedBy:'admin'}, staffList);
+    toast(`${person.name} has been terminated and staff access disabled.`);
+  }
+});
+
+/* ---------- STAFF PORTAL ---------- */
+const LANGS = ['JavaScript','Python','PHP','Java','C#','C++','HTML/CSS','SQL','Kotlin','Swift','Go','Ruby'];
+let currentStaff = null, staffOrders = [], staffSnips = [], staffSubs = [];
+document.getElementById('stLangs').innerHTML = LANGS.map(l=>`<label><input type="checkbox" value="${l}"> ${l}</label>`).join('');
+function stSwitch(login){
+  document.getElementById('stTabLogin').classList.toggle('active', login); document.getElementById('stTabSignup').classList.toggle('active', !login);
+  document.getElementById('stLoginCard').classList.toggle('hidden', !login); document.getElementById('stSignupCard').classList.toggle('hidden', login);
+}
+document.getElementById('stTabLogin').onclick = ()=>stSwitch(true);
+document.getElementById('stTabSignup').onclick = ()=>stSwitch(false);
+document.getElementById('stSignupBtn').onclick = async ()=>{
+  const v = id=>document.getElementById(id).value.trim(), msg = document.getElementById('stSignupMsg');
+  const name = v('stName'), email = v('stEmail').toLowerCase(), password = document.getElementById('stPass').value, gender = v('stGender'), dob = v('stDob');
+  const langs = [...document.querySelectorAll('#stLangs input:checked')].map(i=>i.value);
+  msg.style.color = 'var(--danger)';
+  if(!name || !email || !password || !gender || !dob || !langs.length){ msg.textContent = 'Fill every field and pick at least one coding language.'; return; }
+  await capReady;
+  try{
+    const ex = await dbNS.collection('staff').where('email','==',email).limit(1).get();
+    if(!ex.empty){ msg.textContent = 'This email already has an application.'; return; }
+    await dbNS.collection('staff').add({name, email, password, gender, dob, langs, status:'pending', staffNo:'', createdAt:new Date().toISOString()});
+    msg.style.color = 'var(--success)'; msg.textContent = 'Application sent! An administrator must approve you before you can log in.';
+  }catch(e){ msg.textContent = 'Could not submit. Try again.'; }
+};
+document.getElementById('stLoginBtn').onclick = async ()=>{
+  const email = document.getElementById('stLoginEmail').value.trim().toLowerCase(), pass = document.getElementById('stLoginPass').value, msg = document.getElementById('stLoginMsg');
+  msg.style.color = 'var(--danger)'; await capReady;
+  try{
+    const q = await dbNS.collection('staff').where('email','==',email).limit(5).get();
+    let f = null; q.docs.forEach(d=>{ if(d.data().password===pass) f = Object.assign({id:d.id}, d.data()); });
+    if(!f){ msg.textContent = 'Incorrect email or password.'; return; }
+    if(f.status==='pending'){ msg.textContent = 'Your application is still waiting for administrator approval.'; return; }
+    if(f.status==='rejected'){ msg.textContent = 'Your application was not approved.'; return; }
+    if(f.status!=='approved'){ msg.textContent = 'Your staff account is inactive. Contact the administrator.'; return; }
+    setStaff(f);
+  }catch(e){ msg.textContent = 'Something went wrong. Try again.'; }
+};
+document.getElementById('stLogout').onclick = ()=>{
+  localStorage.removeItem('stylez_staff'); staffSubs.forEach(u=>{ try{u();}catch(e){} }); staffSubs = []; currentStaff = null;
+  document.getElementById('staffDash').classList.add('hidden'); document.getElementById('staffAuth').classList.remove('hidden');
+};
+function setStaff(s){
+  currentStaff = s; currentStaff.lastActive=new Date().toISOString(); dbNS.collection('staff').doc(s.id).set(Object.assign({},s,{lastActive:currentStaff.lastActive})).catch(()=>{}); localStorage.setItem('stylez_staff', s.id);
+  document.getElementById('staffAuth').classList.add('hidden'); document.getElementById('staffDash').classList.remove('hidden');
+  document.getElementById('stWelcome').textContent = greet() + ', ' + s.name.split(' ')[0] + '! 👷';
+  document.getElementById('stSub').textContent = s.staffNo + ' · ' + s.email;
+  document.getElementById('cdLang').innerHTML = (s.langs||[]).map(l=>`<option>${l}</option>`).join('');
+  staffSubs.forEach(u=>{ try{u();}catch(e){} }); staffSubs = [];
+  staffSubs.push(dbNS.collection('orders').where('staffId','==',s.id).onSnapshot(snap=>{ staffOrders = snap.docs.slice(); renderStaffOrders(); renderStaffSales(); }, ()=>{}));
+  staffSubs.push(dbNS.collection('snippets').where('staffId','==',s.id).onSnapshot(snap=>{ staffSnips = snap.docs.map(d=>d.data()); renderStaffSales(); }, ()=>{}));
+  document.getElementById('stProfile').innerHTML = `<div class="card" style="max-width:600px"><div class="field"><label>Staff ID</label><input value="${escapeHtml(s.staffNo||'')}" disabled></div><div class="field"><label>Full name</label><input id="stEditName" value="${escapeHtml(s.name||'')}"></div><div class="field"><label>Email</label><input id="stEditEmail" type="email" value="${escapeHtml(s.email||'')}"></div><div class="field"><label>Gender</label><input id="stEditGender" value="${escapeHtml(s.gender||'')}"></div><div class="field"><label>Date of birth</label><input id="stEditDob" type="date" value="${escapeHtml(s.dob||'')}"></div><div class="field"><label>Coding languages (comma separated)</label><input id="stEditLangs" value="${escapeHtml((s.langs||[]).join(', '))}"></div><div class="field"><label>New password (optional)</label><input id="stEditPassword" type="password" placeholder="Leave blank to keep current password"></div><button class="btn" id="stProfileSave">Save profile changes</button><p class="muted" id="stProfileMsg" style="margin-top:10px"></p></div>`;
+  document.getElementById('stProfileSave').onclick=async()=>{
+    const name=document.getElementById('stEditName').value.trim(), email=document.getElementById('stEditEmail').value.trim().toLowerCase(), gender=document.getElementById('stEditGender').value.trim(), dob=document.getElementById('stEditDob').value, langs=document.getElementById('stEditLangs').value.split(',').map(x=>x.trim()).filter(Boolean), password=document.getElementById('stEditPassword').value, msg=document.getElementById('stProfileMsg');
+    if(!name||!email){msg.textContent='Name and email are required.';return}
+    const dupe=await dbNS.collection('staff').where('email','==',email).limit(5).get();
+    if(dupe.docs.some(d=>d.id!==s.id)){msg.textContent='That email is already in use.';return}
+    const updated=Object.assign({},s,{name,email,gender,dob,langs,lastActive:new Date().toISOString()}); if(password)updated.password=password;
+    await dbNS.collection('staff').doc(s.id).set(updated); Object.assign(currentStaff,updated);
+    document.getElementById('stWelcome').textContent=greet()+', '+name.split(' ')[0]+'! 👷'; document.getElementById('stSub').textContent=(s.staffNo||'')+' · '+email;
+    msg.textContent='Profile updated successfully.';
+  };
+}
+(async function restoreStaff(){
+  await capReady; const id = localStorage.getItem('stylez_staff'); if(!id || !dbNS) return;
+  try{ const snap = await dbNS.collection('staff').doc(id).get(); if(snap.exists && snap.data().status==='approved') setStaff(Object.assign({id}, snap.data())); }catch(e){}
+})();
+document.querySelectorAll('[data-stab]').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('[data-stab]').forEach(x=>x.classList.toggle('active', x===b));
+  document.querySelectorAll('#staffDash .tabview').forEach(v=>v.classList.toggle('active', v.dataset.stabview===b.dataset.stab));
+}));
+function renderStaffOrders(){
+  const tb = document.getElementById('stOrdersBody'), co = document.getElementById('cdOrder'), cur = co.value;
+  const ds = staffOrders.slice().sort((a,b)=>(b.data().createdAt||'').localeCompare(a.data().createdAt||''));
+  tb.innerHTML = ds.length ? ds.map(d=>{ const o = d.data(), st = o.status||'Assigned';
+    return `<tr><td>#${d.id.slice(-6)}</td><td>${escapeHtml(o.clientName)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty).join(', ')}</td><td>${fmt(o.total)}</td><td><select data-sst="${d.id}">${['Assigned','In Progress','Delivered'].map(x=>`<option ${x===st?'selected':''}>${x}</option>`).join('')}</select></td></tr>`; }).join('') : '<tr><td colspan="5" class="muted">No orders assigned to you yet.</td></tr>';
+  co.innerHTML = '<option value="">— none —</option>' + ds.map(d=>`<option value="${d.id}">#${d.id.slice(-6)} · ${escapeHtml(d.data().clientName)}</option>`).join(''); co.value = cur;
+}
+function renderStaffSales(){
+  const el = document.getElementById('stChart'); if(!el) return;
+  const days = []; for(let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+  const del = staffOrders.filter(d=>d.data().status==='Delivered');
+  const vals = days.map(k=>del.filter(d=>(d.data().deliveredAt||d.data().createdAt||'').slice(0,10)===k).reduce((a,d)=>a+(d.data().total||0),0));
+  const max = Math.max(1, ...vals);
+  el.innerHTML = '<div class="bar-chart">' + vals.map((v,i)=>`<div class="bar-col"><b>${v?fmt(v):''}</b><div class="bar" style="height:${v/max*100}%"></div>${days[i].slice(5)}</div>`).join('') + '</div>';
+  document.getElementById('stTotals').textContent = `Delivered ${del.length} of ${staffOrders.length} orders · Sales accomplished ${fmt(del.reduce((a,d)=>a+(d.data().total||0),0))} · Code snippets saved ${staffSnips.length}`;
+}
+document.getElementById('cdRun').onclick = ()=>{
+  const out = document.getElementById('cdOut'), lang = document.getElementById('cdLang').value;
+  if(lang!=='JavaScript'){ out.textContent = 'Live run is available for JavaScript only. Use "Save to order" to submit ' + lang + ' code.'; return; }
+  const lines = [], log = (...a)=>lines.push(a.map(String).join(' '));
+  try{ const r = new Function('console', document.getElementById('cdCode').value)({log}); if(r!==undefined) lines.push('→ ' + String(r)); }catch(e){ lines.push('Error: ' + e.message); }
+  out.textContent = lines.join('\n') || '(no output)';
+};
+document.getElementById('cdSave').onclick = async ()=>{
+  const code = document.getElementById('cdCode').value.trim(); if(!code){ toast('Write some code first.'); return; }
+  try{ await dbNS.collection('snippets').add({staffId:currentStaff.id, staffName:currentStaff.name, orderId:document.getElementById('cdOrder').value, lang:document.getElementById('cdLang').value, code, createdAt:new Date().toISOString()}); toast('Code saved to order'); }catch(e){ toast('Could not save.'); }
+};
+
+/* ---------- SATELLITE MAP + LIVE TRACKING ---------- */
+let satOn = true, simIv = null, watchId = null;
+function satLayer(){
+  if(!satOn) return '<rect width="420" height="340" fill="var(--surface-2)"/>';
+  return `<defs><radialGradient id="land" cx=".4" cy=".4" r=".9"><stop offset="0" stop-color="#3b4a24"/><stop offset=".5" stop-color="#26331a"/><stop offset="1" stop-color="#101810"/></radialGradient><filter id="tex"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .3  0 0 0 0 .15  0 0 0 .55 0"/></filter></defs><rect width="420" height="340" fill="url(#land)"/><rect width="420" height="340" filter="url(#tex)" opacity=".7"/><path d="M0 250 C90 220 150 300 260 270 S400 300 420 280 V340 H0Z" fill="#12354f" opacity=".85"/>`;
+}
+document.getElementById('dlSat').onclick = ()=>{ satOn = !satOn; drawRoute(); };
+document.getElementById('dlLive').onclick = ()=>{
+  const b = document.getElementById('dlLive');
+  if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId = null; b.textContent = '🎯 Start live tracking'; drawRoute(); return; }
+  if(!navigator.geolocation){ toast('GPS is not supported here.'); return; }
+  watchId = navigator.geolocation.watchPosition(pos=>{ gpsPos = ['My location', pos.coords.latitude, pos.coords.longitude]; document.getElementById('dlFrom').value = 'gps'; drawRoute(); }, ()=>{ toast('GPS blocked — allow location access in your browser.'); watchId = null; b.textContent = '🎯 Start live tracking'; }, {enableHighAccuracy:true, maximumAge:2000});
+  b.textContent = '⏹ Stop tracking';
+};
+document.getElementById('dlSim').onclick = ()=>{
+  const b = document.getElementById('dlSim');
+  if(simIv){ clearInterval(simIv); simIv = null; b.textContent = '▶ Simulate trip'; drawRoute(); return; }
+  const a = PLACES[+document.getElementById('dlFrom').value] || gpsPos, dest = placeCoord(document.getElementById('dlTo').value);
+  if(!a || !dest){ toast('Pick a start and destination first.'); return; }
+  const from = a.slice(); let i = 0; b.textContent = '⏹ Stop simulation';
+  simIv = setInterval(()=>{ i++; const f = Math.min(1, i/60);
+    gpsPos = ['Delivery vehicle', from[1]+(dest[1]-from[1])*f, from[2]+(dest[2]-from[2])*f]; document.getElementById('dlFrom').value = 'gps'; drawRoute();
+    if(f>=1){ clearInterval(simIv); simIv = null; b.textContent = '▶ Simulate trip'; toast('Delivered! 🎉'); } }, 500);
+};
+
+/* ---------- PROMO VIDEO (canvas + synth sound) ---------- */
+const PROMO = [['NEW','Custom Web App','Fully custom builds from $4,989','💻'],['NEW','Mobile Apps','iOS & Android from $3,489','📱'],['NEW','Digital Marketing','Growth plans from $289/mo','🚀'],['$10 OFF','Every Service','Limited-time Stylez offer','🏆']];
+let promoRaf = null, promoCtx = null;
+function drawPromo(t){
+  const cv = document.getElementById('promoCv'); if(!cv) return; const x = cv.getContext('2d'), W = 480, H = 270;
+  const i = Math.min(3, Math.floor(t/3)), k = (t%3)/3, p = PROMO[i], al = Math.min(1, k*5, (1-k)*5);
+  const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#000'); g.addColorStop(1,'#2b2208'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  for(let j=0;j<6;j++){ x.beginPath(); x.arc(W*(.15+j*.17)+Math.sin(t*1.3+j)*20, H*.5+Math.cos(t+j*2)*60, 22+j*6, 0, 7); x.fillStyle = 'rgba(212,175,55,'+(.05+j*.015)+')'; x.fill(); }
+  x.globalAlpha = al; x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '70px serif'; x.fillText(p[3], W/2, 105+(1-al)*20);
+  x.fillStyle = '#f0cd5f'; x.font = 'bold 13px sans-serif'; x.fillText(p[0], W/2, 135);
+  x.fillStyle = '#fff'; x.font = 'bold 30px Georgia,serif'; x.fillText(p[1], W/2, 175);
+  x.fillStyle = '#d8cca4'; x.font = '15px sans-serif'; x.fillText(p[2], W/2, 205);
+  x.globalAlpha = 1; x.fillStyle = '#d4af37'; x.font = 'bold 12px Georgia,serif'; x.fillText('STYLEZ TECHNOLOGIES', W/2, 250); x.fillRect(0, H-4, W*(t/12), 4);
+}
+function stopPromo(){ cancelAnimationFrame(promoRaf); promoRaf = null; try{ promoCtx && promoCtx.close(); }catch(e){} document.getElementById('promoBtn').textContent = '▶ Play with sound'; drawPromo(1.5); }
+document.getElementById('promoBtn').onclick = ()=>{
+  if(promoRaf){ stopPromo(); return; }
+  try{ promoCtx = new (window.AudioContext||window.webkitAudioContext)(); const notes = [523,659,784,988,784,659,880,1047];
+    for(let n=0;n<30;n++){ const o = promoCtx.createOscillator(), g = promoCtx.createGain(); o.type = n%4===0 ? 'triangle' : 'sine'; o.frequency.value = notes[n%8]*(n>14?1.25:1); o.connect(g); g.connect(promoCtx.destination); const t = promoCtx.currentTime+n*.4; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+.38); o.start(t); o.stop(t+.4); }
+  }catch(e){}
+  const st = performance.now(); document.getElementById('promoBtn').textContent = '⏹ Stop';
+  const loop = now=>{ const t = (now-st)/1000; if(t>=12){ stopPromo(); return; } drawPromo(t); promoRaf = requestAnimationFrame(loop); };
+  promoRaf = requestAnimationFrame(loop);
+};
+drawPromo(1.5);
+
+function renderSignupChart(docs){
+  const el = document.getElementById('mkChartSignups'); if(!el) return;
+  const days = []; for(let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+  const counts = days.map(k=>docs.filter(d=>(d.data().joinedAt||'').slice(0,10)===k).length);
+  const max = Math.max(1, ...counts);
+  el.innerHTML = '<div class="bar-chart">' + counts.map((c,i)=>`<div class="bar-col"><b>${c}</b><div class="bar" style="height:${c/max*100}%"></div>${days[i].slice(5)}</div>`).join('') + '</div>';
+}
+function renderRevenueChart(docs){
+  const el = document.getElementById('mkChartRevenue'); if(!el) return;
+  const by = {};
+  docs.forEach(d=>(d.data().items||[]).forEach(i=>{ const p = PRODUCTS.find(x=>x.id===i.id); const k = p ? p.cat : 'Other'; by[k] = (by[k]||0) + i.price*i.qty; }));
+  const rows = Object.entries(by).sort((a,b)=>b[1]-a[1]); const max = Math.max(1, ...rows.map(r=>r[1]));
+  el.innerHTML = rows.length ? rows.map(r=>`<div class="hbar"><div class="flexrow"><span>${r[0]}</span><b>${fmt(r[1])}</b></div><div class="hbar-track"><div class="hbar-fill" style="width:${r[1]/max*100}%"></div></div></div>`).join('') : '<p class="muted">Revenue by service appears after the first order.</p>';
+}
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- CALCULATOR ---------- */
+let calcClientBuilt = false;
+function buildEstimator(){
+  const m = document.getElementById('estimator'); if(!m || m.dataset.built) return; m.dataset.built = 1;
+  m.innerHTML = '<h3>Project Estimator</h3><p class="muted">Tick services to see your total.</p>' + PRODUCTS.map(p=>`<div class="est-row"><label><input type="checkbox" data-est="${p.id}"> ${p.name}</label><span>${fmt(p.price)}</span></div>`).join('') + '<div class="flexrow" style="margin-top:14px;"><b>Estimated Total</b><b id="estTotal" style="color:var(--gold);font-size:20px;">$0</b></div><button class="btn" id="estAdd" style="width:100%;margin-top:12px;">Add Selected to Cart</button>';
+  const upd = ()=>{ let t = 0; m.querySelectorAll('[data-est]:checked').forEach(c=>t += PRODUCTS.find(p=>p.id===c.dataset.est).price); document.getElementById('estTotal').textContent = fmt(t); };
+  m.addEventListener('change', upd);
+  document.getElementById('estAdd').addEventListener('click', ()=>{
+    const ch = m.querySelectorAll('[data-est]:checked');
+    if(!ch.length){ toast('Select at least one service.'); return; }
+    ch.forEach(c=>{ const id = c.dataset.est; const ex = cart.find(x=>x.id===id); if(ex) ex.qty++; else cart.push({id, qty:1}); c.checked = false; });
+    upd(); updateCartUI(); toast('Added to cart!');
+  });
+}
+function buildCalculator(mountId){
+  const mount = document.getElementById(mountId);
+  mount.innerHTML = `<div class="calc-display" id="${mountId}_disp">0</div>
+  <div class="calc-grid">
+    <button data-c="clear">C</button><button data-c="back">⌫</button><button data-c="%">%</button><button class="op" data-c="/">÷</button>
+    <button data-c="7">7</button><button data-c="8">8</button><button data-c="9">9</button><button class="op" data-c="*">×</button>
+    <button data-c="4">4</button><button data-c="5">5</button><button data-c="6">6</button><button class="op" data-c="-">−</button>
+    <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><button class="op" data-c="+">+</button>
+    <button data-c="0" class="wide">0</button><button data-c=".">.</button><button class="eq" data-c="=">=</button>
+  </div>`;
+  let expr = '';
+  const disp = document.getElementById(mountId+'_disp');
+  mount.querySelectorAll('[data-c]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const c = btn.dataset.c;
+      if(c==='clear'){ expr=''; }
+      else if(c==='back'){ expr = expr.slice(0,-1); }
+      else if(c==='='){
+        try{ if(!/^[0-9+\-*/.% ]+$/.test(expr)) throw 0; expr = String(Function('"use strict";return ('+expr.replace(/%/g,'/100')+')')()); }
+        catch(e){ expr = 'Error'; }
+      } else { expr = expr==='Error' ? c : expr + c; }
+      disp.textContent = expr || '0';
+    });
+  });
+}
+
+/* ---------- AI ASSISTANT ---------- */
+const aiFab = document.getElementById('aiFab'), aiPanel = document.getElementById('aiPanel');
+let aiOpened = false, aiHistory = [], aiGreeted = false;
+aiFab.addEventListener('click', ()=>{
+  aiPanel.classList.toggle('open');
+  if(!aiOpened){ aiOpened = true; if(!aiGreeted) aiGreet(); }
+});
+document.getElementById('aiClose').addEventListener('click', ()=>aiPanel.classList.remove('open'));
+
+function priceSheetText(){
+  return PRODUCTS.map(p=> `${p.name} (${p.cat}): ${fmt(p.price)} ${p.unit}`).join('\n');
+}
+function addAiMsg(text, who){
+  const wrap = document.getElementById('aiMsgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (who==='ai' ? 'them' : 'me');
+  div.textContent = text;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+  aiHistory.push({role: who==='ai'?'assistant':'user', content:text});
+  if(aiHistory.length>12) aiHistory = aiHistory.slice(-12);
+}
+async function aiGreet(){
+  aiGreeted = true;
+  const name = currentClient ? currentClient.name.split(' ')[0] : null;
+  const greeting = name
+    ? `Hi ${name}, welcome to Stylez Technologies! 👋 I'm your AI concierge. Ask me about pricing for websites, software configuration, marketing, apps, branding, or support — I'm happy to help.`
+    : `Hi there, welcome to Stylez Technologies! 👋 I'm your AI concierge. Ask me about pricing for websites, software configuration, marketing, apps, branding, or support. Sign up in the Client Portal to place an order.`;
+  addAiMsg(greeting, 'ai');
+}
+function aiGreetClient(){
+  if(aiOpened && currentClient){
+    addAiMsg(`Great to see you, ${currentClient.name.split(' ')[0]}! Let me know if you'd like a quote or have questions about any service.`, 'ai');
+  }
+}
+document.getElementById('aiSend').addEventListener('click', aiSend);
+document.getElementById('aiInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') aiSend(); });
+async function aiSend(){
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  addAiMsg(text, 'user');
+  document.getElementById('aiTyping').classList.remove('hidden');
+  await capReady;
+  let reply = null;
+  if(sampleNS){
+    try{
+      const sys = `You are the Stylez AI Concierge for Stylez Technologies, a digital agency. Be warm, concise (under 90 words), and helpful. Greet by name if given. Use this exact price sheet when discussing prices — never invent prices:\n${priceSheetText()}\nCurrent client: ${currentClient ? currentClient.name+' ('+currentClient.email+')' : 'not logged in / visitor'}.`;
+      const turns = [{role:'user', content: sys}].concat(aiHistory.slice(-8));
+      const res = await sampleNS(turns, {modelTier:'quick', cache:false});
+      reply = res && res.text ? res.text.trim() : null;
+    }catch(e){ reply = null; }
+  }
+  if(!reply){ reply = fallbackAiReply(text); }
+  document.getElementById('aiTyping').classList.add('hidden');
+  addAiMsg(reply, 'ai');
+}
+function fallbackAiReply(text){
+  const t = text.toLowerCase();
+  const hit = PRODUCTS.find(p=> t.includes(p.name.toLowerCase()) || t.includes(p.id.split('-')[0]) || t.includes(p.cat.toLowerCase().split(' ')[0]));
+  if(hit) return `${hit.name} is ${fmt(hit.price)} (${hit.unit}). ${hit.desc} Want me to add it to your cart from the Services tab?`;
+  if(t.includes('price') || t.includes('cost') || t.includes('how much')){
+    return "Every service is $10 off right now! Websites from $489, Software Configuration from $189, Digital Marketing from $289/mo, Mobile Apps from $3,489, Branding from $339, and Support from $139/mo. Ask about a specific service for exact pricing!";
+  }
+  if(t.includes('hello') || t.includes('hi') || t.includes('hey')) return "Hello! I'm the Stylez AI Concierge — ask me about any of our services or pricing.";
+  return "I can help with pricing on Website Development, Software Configuration, Digital Marketing, Mobile Apps, Branding, and Support Plans. Which service interests you?";
+}
+
+
+/* ---------- ENTERPRISE MODULE INTERACTIONS ---------- */
+const adminMemory={leads:[],deals:[],projects:[],appointments:[],invoiceFilter:'All'};
+function adminSnapshot(){
+ const n=ordersCache.length, total=ordersCache.reduce((a,d)=>a+(d.data().total||0),0), paid=ordersCache.filter(d=>['Paid','Assigned','In Progress','Delivered'].includes(d.data().status||'Paid'));
+ const delivered=ordersCache.filter(d=>d.data().status==='Delivered').length;
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ put('salesGross',fmt(total));put('salesPaid',paid.length);put('salesAverage',fmt(n?total/n:0));put('salesOpen',n-delivered);
+ put('dealOpen',adminMemory.deals.filter(x=>x.stage!=='Won').length);put('dealWon',adminMemory.deals.filter(x=>x.stage==='Won').length);put('dealValue',fmt(adminMemory.deals.reduce((a,x)=>a+(+x.value||0),0)));
+ put('leadNew',adminMemory.leads.filter(x=>x.status==='New').length);put('leadContacted',adminMemory.leads.filter(x=>x.status==='Contacted').length);put('leadConverted',adminMemory.leads.filter(x=>x.status==='Converted').length);
+ put('projectActive',adminMemory.projects.filter(x=>x.status!=='Completed').length);put('projectDone',adminMemory.projects.filter(x=>x.status==='Completed').length);put('projectRisk',adminMemory.projects.filter(x=>x.status==='At risk').length);
+ put('revTotal',fmt(total));put('revCollected',fmt(total));put('revOutstanding',fmt(0));put('invReceivable',fmt(total));put('invPaid',fmt(total));put('invUnpaid',fmt(0));put('invOverdue',0);
+ put('growthClients',document.getElementById('mkClients')?.textContent||'0');put('growthCompletion',n?Math.round(delivered/n*100)+'%':'0%');put('growthCompletionBar', '');const bar=document.getElementById('growthCompletionBar');if(bar)bar.style.width=(n?delivered/n*100:0)+'%';put('growthStaff',staffList.filter(x=>x.status==='approved').length);
+ const conv=n?Math.round(delivered/n*100):0;put('conversionRate',conv+'%');put('progressRate',n?Math.round(ordersCache.filter(d=>d.data().status==='In Progress').length/n*100)+'%':'0%');const cb=document.getElementById('conversionBar');if(cb)cb.style.width=conv+'%';const pb=document.getElementById('progressBar');if(pb)pb.style.width=(n?ordersCache.filter(d=>d.data().status==='In Progress').length/n*100:0)+'%';put('activityCalls',adminMemory.leads.length);put('activityEmails',ordersCache.length);put('activityMeetings',adminMemory.appointments.length);const closed=document.getElementById('closedDealsBars');if(closed)closed.innerHTML='<div class="hbar"><div class="flexrow"><span>Delivered orders</span><b>'+delivered+'</b></div><div class="hbar-track"><div class="hbar-fill" style="width:'+conv+'%"></div></div></div><div class="hbar"><div class="flexrow"><span>Active orders</span><b>'+(n-delivered)+'</b></div><div class="hbar-track"><div class="hbar-fill" style="width:'+(n?100-conv:0)+'%"></div></div></div>';renderAdminExtras();
+}
+function renderAdminExtras(){
+ const set=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
+ set('leadRows',adminMemory.leads.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${escapeHtml(x.contact)}</td><td>${escapeHtml(x.service)}</td><td><span class="status-pill">${x.status}</span></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No leads added yet.</td></tr>');
+ set('dealRows',adminMemory.deals.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${escapeHtml(x.client)}</td><td>${fmt(+x.value||0)}</td><td>${escapeHtml(x.stage)}</td><td>${escapeHtml(x.owner)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No deals recorded yet.</td></tr>');
+ set('projectRows',adminMemory.projects.map(x=>`<div class="est-row"><span><b>${escapeHtml(x.name)}</b><br><small class="muted">${escapeHtml(x.client)}</small></span><span><span class="status-pill ${x.status==='Completed'?'good':x.status==='At risk'?'bad':'warn'}">${x.status}</span> &nbsp; ${x.progress}%</span></div><div class="hbar-track"><div class="hbar-fill" style="width:${x.progress}%"></div></div>`).join('')||'<p class="muted">Projects will appear here when created.</p>');
+ set('revBreakdown',ordersCache.length?`<div class="est-row"><span>Service orders</span><b>${fmt(ordersCache.reduce((a,d)=>a+(d.data().total||0),0))}</b></div>`:'<p class="muted">Revenue breakdown will appear when orders are received.</p>');
+ const iq=(document.getElementById('invoiceSearch')?.value||'').toLowerCase();const inv=ordersCache.map(d=>({id:d.id,client:d.data().clientName||'Client',date:d.data().createdAt||'',amount:d.data().total||0,status:d.data().status==='Delivered'?'Paid':(d.data().status||'Unpaid')})).filter(x=>(adminMemory.invoiceFilter==='All'||(adminMemory.invoiceFilter==='Paid'?x.status==='Paid':x.status!=='Paid'))&&(!iq||(x.id+' '+x.client).toLowerCase().includes(iq)));
+ set('invoiceRows',inv.map(x=>`<tr><td>#INV-${x.id.slice(-6)}</td><td>${escapeHtml(x.client)}</td><td>${x.date?new Date(x.date).toLocaleDateString():'—'}</td><td>—</td><td>${fmt(x.amount)}</td><td><span class="status-pill ${x.status==='Paid'?'good':'warn'}">${x.status}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No invoices match this filter.</td></tr>');
+}
+document.getElementById('saveLead')?.addEventListener('click',()=>{const name=document.getElementById('leadName').value.trim(),contact=document.getElementById('leadContact').value.trim(),service=document.getElementById('leadService').value.trim();if(!name||!contact){toast('Enter a lead name and contact.');return}adminMemory.leads.push({name,contact,service,status:'New'});['leadName','leadContact','leadService'].forEach(id=>document.getElementById(id).value='');adminSnapshot();toast('Lead added to this session.');});
+document.getElementById('addDeal')?.addEventListener('click',()=>{const name=prompt('Deal name?');if(!name)return;const value=prompt('Estimated value in USD?','500');adminMemory.deals.push({name,client:'New client',value,stage:'Negotiation',owner:'Admin'});adminSnapshot();});
+document.getElementById('addProject')?.addEventListener('click',()=>{const name=prompt('Project name?');if(!name)return;adminMemory.projects.push({name,client:'Client to assign',status:'In progress',progress:10});adminSnapshot();});
+document.getElementById('makeQuote')?.addEventListener('click',()=>{const amount=+document.getElementById('quoteAmount').value;if(!amount||amount<0){toast('Enter a valid estimate amount.');return}document.getElementById('quoteResult').textContent=`Estimate prepared: ${document.getElementById('quoteService').value} · ${fmt(amount)}. ${document.getElementById('quoteNotes').value}`;});
+document.querySelectorAll('[data-invfilter]').forEach(b=>b.addEventListener('click',()=>{adminMemory.invoiceFilter=b.dataset.invfilter;document.querySelectorAll('[data-invfilter]').forEach(x=>x.classList.toggle('active',x===b));renderAdminExtras();}));document.getElementById('invoiceSearch')?.addEventListener('input',()=>renderAdminExtras());
+document.getElementById('invoiceDownload')?.addEventListener('click',()=>{const rows=[['Invoice ID','Client','Created','Amount','Status'],...ordersCache.map(d=>{const o=d.data();return['INV-'+d.id,o.clientName||'',o.createdAt||'',o.total||0,o.status||'Paid']})];downloadCSV('stylez-invoices.csv',rows);});
+document.querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.report;const out=document.getElementById('reportResult');out.textContent=`${kind} report prepared from ${ordersCache.length} orders, ${adminMemory.leads.length} locally added leads and ${staffList.length} staff records. Use Export report to save a CSV summary.`;}));
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.demo+' — connect a provider to enable live sync.')));
+document.querySelectorAll('[data-atab-jump]').forEach(b=>b.addEventListener('click',()=>document.querySelector(`[data-atab="${b.dataset.atabJump}"]`)?.click()));
+document.getElementById('documentUpload')?.addEventListener('change',e=>{document.getElementById('documentList').textContent=[...e.target.files].map(f=>f.name).join(' · ')||'No files selected.';});
+document.getElementById('saveAppt')?.addEventListener('click',()=>{const name=document.getElementById('apptName').value.trim(),date=document.getElementById('apptDate').value;if(!name||!date){toast('Enter attendee and date/time.');return}adminMemory.appointments.push({name,date,type:document.getElementById('apptType').value});document.getElementById('appointmentList').innerHTML=adminMemory.appointments.map(a=>`<div class="est-row"><b>${escapeHtml(a.name)}</b><span>${new Date(a.date).toLocaleString()} · ${a.type}</span></div>`).join('');toast('Appointment added in this session.');});
+function downloadCSV(name,rows){const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>downloadCSV('stylez-sales-report.csv',[['Order','Client','Total','Status'],...ordersCache.map(d=>{const o=d.data();return[d.id,o.clientName,o.total,o.status]})])));
+// Keep the new executive cards in sync with the original live data listeners.
+const oldAdminSnapshot=window.renderAdminOrders; const originalAdminOrdersRenderer=renderAdminOrders; renderAdminOrders=function(){originalAdminOrdersRenderer();adminSnapshot();}; 
+
+/* ---------- STAFF PERSONAL WORKSPACE ---------- */
+let staffTasks=JSON.parse(localStorage.getItem('stylez_staff_tasks')||'[]'),staffNotes=JSON.parse(localStorage.getItem('stylez_staff_notes')||'[]'),staffEvents=JSON.parse(localStorage.getItem('stylez_staff_events')||'[]');
+function renderStaffExtras(){const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};const done=staffOrders.filter(d=>d.data().status==='Delivered').length;put('stKpiOrders',staffOrders.length);put('stKpiProgress',staffOrders.filter(d=>d.data().status==='In Progress').length);put('stKpiDelivered',done);put('stKpiSnips',staffSnips.length);const pct=staffOrders.length?done/staffOrders.length*100:0;const bar=document.getElementById('stProgressBar');if(bar)bar.style.width=pct+'%';put('stProgressText',`${done} of ${staffOrders.length} assigned orders delivered.`);const tasks=document.getElementById('staffTaskList');if(tasks)tasks.innerHTML=staffTasks.map((t,i)=>`<div class="est-row"><label><input type="checkbox" data-task="${i}" ${t.done?'checked':''}> ${escapeHtml(t.text)}</label><button class="quick-action" data-task-del="${i}">Remove</button></div>`).join('')||'<p class="muted">No personal tasks yet.</p>';const notes=document.getElementById('staffNotesList');if(notes)notes.innerHTML=staffNotes.map(n=>`<div class="card" style="margin-top:8px"><p>${escapeHtml(n)}</p></div>`).join('');const cal=document.getElementById('staffCalendarList');if(cal)cal.innerHTML=staffEvents.map(e=>`<div class="est-row"><b>${escapeHtml(e.title)}</b><span>${new Date(e.date).toLocaleString()}</span></div>`).join('')||'<p class="muted">No events scheduled.</p>';}
+document.getElementById('staffTaskAdd')?.addEventListener('click',()=>{const e=document.getElementById('staffTaskInput'),v=e.value.trim();if(!v)return;staffTasks.push({text:v,done:false});localStorage.setItem('stylez_staff_tasks',JSON.stringify(staffTasks));e.value='';renderStaffExtras();});
+document.body.addEventListener('change',e=>{if(e.target.matches('[data-task]')){staffTasks[+e.target.dataset.task].done=e.target.checked;localStorage.setItem('stylez_staff_tasks',JSON.stringify(staffTasks));renderStaffExtras();}});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-task-del]');if(b){staffTasks.splice(+b.dataset.taskDel,1);localStorage.setItem('stylez_staff_tasks',JSON.stringify(staffTasks));renderStaffExtras();}});
+document.getElementById('staffNoteSave')?.addEventListener('click',()=>{const e=document.getElementById('staffNoteText'),v=e.value.trim();if(!v)return;staffNotes.unshift(v);localStorage.setItem('stylez_staff_notes',JSON.stringify(staffNotes));e.value='';renderStaffExtras();});
+document.getElementById('staffEventAdd')?.addEventListener('click',()=>{const title=document.getElementById('staffEventTitle').value.trim(),date=document.getElementById('staffEventDate').value;if(!title||!date){toast('Enter event title and date.');return}staffEvents.push({title,date});localStorage.setItem('stylez_staff_events',JSON.stringify(staffEvents));renderStaffExtras();});
+document.getElementById('staffFiles')?.addEventListener('change',e=>{document.getElementById('staffFilesList').textContent=[...e.target.files].map(f=>f.name).join(' · ')||'No files selected.';});
+document.getElementById('staffTeamSend')?.addEventListener('click',()=>{const v=document.getElementById('staffTeamMessage').value.trim();if(!v)return;document.getElementById('staffTeamMsg').textContent='Message prepared. Connect a team messaging provider to deliver it.';});
+document.querySelectorAll('[data-stab-jump]').forEach(b=>b.addEventListener('click',()=>document.querySelector(`[data-stab="${b.dataset.stabJump}"]`)?.click()));
+// Extend the original staff renderers without replacing their live order logic.
+const originalRenderStaffOrders=renderStaffOrders;
+renderStaffOrders=function(){originalRenderStaffOrders();renderStaffExtras();};
+const originalRenderStaffSales=renderStaffSales;
+renderStaffSales=function(){originalRenderStaffSales();renderStaffExtras();};
+
+/* ---------- AI CONCIERGE WORKSPACE CONTROLS ---------- */
+document.querySelectorAll('[data-ai-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ai-side-link').forEach(x=>x.classList.toggle('active',x.dataset.aiView===b.dataset.aiView));const view=b.dataset.aiView;if(view==='chat'){document.getElementById('aiInput').focus();}else{const prompts={dashboard:'Give me a quick dashboard summary for Stylez Technologies.',tasks:'Help me organize my tasks for today.',calendar:'Help me plan my upcoming meetings.',notes:'Help me structure my project notes.',integrations:'Explain how to connect business apps securely.',settings:'What security settings should Stylez Technologies enable?'};document.getElementById('aiInput').value=prompts[view]||'Help me with my workspace.';document.getElementById('aiInput').focus();}}));
+document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('aiInput').value=b.dataset.aiPrompt;aiSend();}));
+const oldAiGreet=aiGreet;aiGreet=async function(){const name=currentClient?currentClient.name.split(' ')[0]:'there';const el=document.getElementById('aiHelloName');if(el)el.textContent=name+'!';await oldAiGreet();};
+
+/* ---------- ESC closes modals ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape'){ document.getElementById('payModal').classList.remove('open'); closeCart(); }
+});
+
+/* ---------- MARKETING MANAGER WORKSPACE ---------- */
+(function(){
+ const key='stylez_marketing_campaigns';
+ const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+ let campaigns=load();
+ const $=id=>document.getElementById(id);
+ function render(){
+   const list=$('mmCampaignList'); if(list) list.innerHTML=campaigns.map((c,i)=>`<div class="est-row"><div><b>${escapeHtml(c.name)}</b><br><span class="muted">${escapeHtml(c.channel)} · ${escapeHtml(c.goal)}</span></div><button class="quick-action" data-mm-del="${i}">Remove</button></div>`).join('')||'<p class="muted">No campaigns recorded yet.</p>';
+   const leads=$('mmLeadList'); if(leads) leads.innerHTML=adminMemory.leads.map((l,i)=>`<div class="est-row"><div><b>${escapeHtml(l.name)}</b><br><span class="muted">${escapeHtml(l.contact)} · ${escapeHtml(l.service||'General enquiry')} · ${escapeHtml(l.status||'New')}</span></div><select data-mm-status="${i}" aria-label="Lead status"><option ${l.status==='New'?'selected':''}>New</option><option ${l.status==='Contacted'?'selected':''}>Contacted</option><option ${l.status==='Qualified'?'selected':''}>Qualified</option><option ${l.status==='Won'?'selected':''}>Won</option><option ${l.status==='Lost'?'selected':''}>Lost</option></select></div>`).join('')||'<p class="muted">No leads recorded yet.</p>';
+   const orders=ordersCache.length, revenue=ordersCache.reduce((n,d)=>n+(d.data().total||0),0);
+   if($('mmLeads')) $('mmLeads').textContent=adminMemory.leads.length;
+   if($('mmOrders')) $('mmOrders').textContent=orders;
+   if($('mmRevenue')) $('mmRevenue').textContent=fmt(revenue);
+   if($('mmSummary')) $('mmSummary').textContent=`${adminMemory.leads.length} CRM leads · ${campaigns.length} campaigns · ${orders} orders · ${fmt(revenue)} recorded order value.`;
+ }
+ $('mmCampaignAdd')?.addEventListener('click',()=>{const name=$('mmCampaignName').value.trim(),goal=$('mmCampaignGoal').value.trim();if(!name||!goal){toast('Enter a campaign name and goal.');return}campaigns.push({name,goal,channel:$('mmCampaignChannel').value,createdAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(campaigns));$('mmCampaignName').value='';$('mmCampaignGoal').value='';render();});
+ $('mmLeadAdd')?.addEventListener('click',()=>{const name=$('mmLeadName').value.trim(),contact=$('mmLeadContact').value.trim(),service=$('mmLeadService').value.trim();if(!name||!contact){toast('Enter a prospect name and contact.');return}adminMemory.leads.push({name,contact,service,status:'New'});$('mmLeadName').value='';$('mmLeadContact').value='';$('mmLeadService').value='';adminSnapshot();render();toast('Prospect added to CRM.');});
+ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-mm-del]');if(b){campaigns.splice(+b.dataset.mmDel,1);localStorage.setItem(key,JSON.stringify(campaigns));render();}});
+ document.body.addEventListener('change',e=>{const s=e.target.closest('[data-mm-status]');if(s){adminMemory.leads[+s.dataset.mmStatus].status=s.value;adminSnapshot();render();}});
+ $('mmExport')?.addEventListener('click',()=>downloadCSV('stylez-marketing-export.csv',[['Type','Name','Contact / Channel','Service / Goal','Status'],...adminMemory.leads.map(x=>['Lead',x.name,x.contact,x.service,x.status]),...campaigns.map(x=>['Campaign',x.name,x.channel,x.goal,'Planned'])]));
+ render();
+ const originalSnapshot=adminSnapshot;
+ adminSnapshot=function(){originalSnapshot();render();};
+ const originalNotify=notifyNewOrders;
+ notifyNewOrders=function(docs){originalNotify(docs);render();};
+})();
+
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+/* CLIENT GPS + VOICE MODE. Geolocation and microphone start only after a user click. */
+(function(){
+ const $=id=>document.getElementById(id); let liveWatch=null, clientMap=null, clientMarker=null, destinationMarker=null, routeLine=null, voiceRec=null, voiceOn=false, speakReplies=true;
+ let clientPosition=null;
+ function setGpsStatus(message,coords){ if($('clientGpsStatus')) $('clientGpsStatus').textContent=message; if($('clientGpsCoords')) $('clientGpsCoords').textContent=coords||'Coordinates are private until you choose to share them.'; if($('clientStatGps')) $('clientStatGps').textContent=clientPosition?'Active':'Not active'; }
+ function ensureMap(){
+   if(!window.L || !$('dlMap')) return false;
+   if(!clientMap){ $('dlMap').innerHTML=''; clientMap=L.map('dlMap').setView([0.3136,32.5811],8); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(clientMap); }
+   setTimeout(()=>clientMap.invalidateSize(),120); return true;
+ }
+ function showPosition(pos){
+   clientPosition={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
+   const ll=[clientPosition.lat,clientPosition.lon];
+   if($('dlFrom')) $('dlFrom').value='gps';
+   if(ensureMap()){
+     if(!clientMarker) clientMarker=L.marker(ll).addTo(clientMap).bindPopup('Your current location'); else clientMarker.setLatLng(ll);
+     clientMap.setView(ll,16);
+     if(destinationMarker && routeLine) { routeLine.setLatLngs([ll,destinationMarker.getLatLng()]); }
+   }
+   const c=`Lat ${clientPosition.lat.toFixed(6)} · Lon ${clientPosition.lon.toFixed(6)} · Accuracy ±${Math.round(clientPosition.accuracy)} m`;
+   setGpsStatus('GPS active · updated '+new Date().toLocaleTimeString(),c);
+   if($('dlInfo')) $('dlInfo').innerHTML='<b>Your live location detected</b><br>'+c+'<br>Choose a destination above to preview directions.';
+   if($('dlOpen')) $('dlOpen').href=`https://www.google.com/maps/dir/?api=1&origin=${ll[0]},${ll[1]}&destination=0.3136,32.5811`;
+ }
+ function gpsError(err){ const m={1:'Location permission was denied. Allow location access in browser settings.',2:'Your device could not determine its location. Check GPS/location services.',3:'GPS request timed out. Try again in an area with better reception.'}; setGpsStatus(m[err.code]||'Unable to get your location.'); if(typeof toast==='function') toast(m[err.code]||'GPS unavailable'); }
+ function startGps(){
+   if(!navigator.geolocation){setGpsStatus('This browser does not support GPS.');return;}
+   if(!window.isSecureContext && location.hostname!=='localhost'){setGpsStatus('GPS requires HTTPS or localhost. Open the published site using HTTPS.');return;}
+   setGpsStatus('Requesting location permission…');
+   navigator.geolocation.getCurrentPosition(pos=>{showPosition(pos); if(liveWatch===null){liveWatch=navigator.geolocation.watchPosition(showPosition,gpsError,{enableHighAccuracy:true,maximumAge:3000,timeout:20000});} $('clientGpsStart').disabled=true; $('clientGpsStop').disabled=false; $('dlGps')?.setAttribute('aria-pressed','true');},gpsError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+ }
+ function stopGps(){if(liveWatch!==null){navigator.geolocation.clearWatch(liveWatch);liveWatch=null;} $('clientGpsStart').disabled=false; $('clientGpsStop').disabled=true; setGpsStatus(clientPosition?'GPS tracking paused.':'GPS is off.');}
+ $('clientGpsStart')?.addEventListener('click',startGps); $('clientGpsStop')?.addEventListener('click',stopGps);
+ $('dlGps')?.addEventListener('click',()=>{startGps();});
+ $('dlLive')?.addEventListener('click',()=>{if(liveWatch===null) startGps(); else stopGps();});
+ // The original demo map also assigned an onclick handler; remove it so GPS starts only once.
+ if($('dlLive')) $('dlLive').onclick=null;
+ if($('dlGps')) $('dlGps').onclick=null;
+ if($('dlSat')) $('dlSat').onclick=()=>{if(!ensureMap())return;const sat=$('dlSat').dataset.satellite!=='on';$('dlSat').dataset.satellite=sat?'on':'off';clientMap.eachLayer(layer=>{if(layer instanceof L.TileLayer)clientMap.removeLayer(layer)});L.tileLayer(sat?'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}':'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:sat?'Tiles © Esri':'© OpenStreetMap contributors'}).addTo(clientMap);toast(sat?'Satellite layer enabled':'Street map enabled');};
+ // Replace schematic map with a real, interactive OpenStreetMap when the Delivery tab opens.
+ const oldSwitch=window.switchTab;
+ document.querySelectorAll('#portalDash .side-menu button[data-tab="delivery"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(ensureMap()&&clientPosition)showPosition({coords:{latitude:clientPosition.lat,longitude:clientPosition.lon,accuracy:clientPosition.accuracy}});},200)));
+ window.drawRoute=function(){
+   if(!ensureMap())return;
+   if(clientPosition){const ll=[clientPosition.lat,clientPosition.lon];if(clientMarker)clientMarker.setLatLng(ll);clientMap.setView(ll,14);}
+   setDestination();
+ };
+ function setDestination(){
+   if(!ensureMap())return;
+   const v=$('dlTo')?.value; let dest=null;
+   if(v==='gps' && clientPosition) dest=[clientPosition.lat,clientPosition.lon];
+   else {const places=PLACES; const idx=Number(v); if(places && places[idx]) dest=[places[idx][1],places[idx][2]];}
+   if(!dest)return;
+   if(destinationMarker) destinationMarker.remove(); destinationMarker=L.marker(dest).addTo(clientMap).bindPopup('Selected destination');
+   if(clientPosition){if(routeLine)routeLine.remove();routeLine=L.polyline([[clientPosition.lat,clientPosition.lon],dest],{color:'#2563eb',weight:4,dashArray:'8 8'}).addTo(clientMap);clientMap.fitBounds(routeLine.getBounds(),{padding:[30,30]});$('dlOpen').href=`https://www.google.com/maps/dir/?api=1&origin=${clientPosition.lat},${clientPosition.lon}&destination=${dest[0]},${dest[1]}`;}
+ }
+ $('dlTo')?.addEventListener('change',setDestination);
+ // Voice responses use built-in browser speech. Speech recognition support varies by browser.
+ function say(text){if(!speakReplies||!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=1; speechSynthesis.speak(u);}
+ function conciergeReply(raw){const q=raw.toLowerCase();let reply;
+   if(/hello|hi |hey/.test(q)) reply=`Hello ${(typeof currentClient!=='undefined' && currentClient ? currentClient.name.split(' ')[0] : 'there')}! Welcome to Stylez Technologies. How can I help you today?`;
+   else if(/gps|location|where am i|directions|delivery/.test(q)){reply=clientPosition?`Your GPS is active. Your coordinates are latitude ${clientPosition.lat.toFixed(4)} and longitude ${clientPosition.lon.toFixed(4)}. Open the Delivery and GPS tab to see your live map.`:'I can help with location and delivery. Open the GPS card and activate your location first.';}
+   else if(/order|track|project/.test(q)) reply='You can track your requests in the My Orders section of your client portal. Our team updates the status as work progresses.';
+   else if(/price|cost|service|website|app|branding|marketing/.test(q)) reply='Stylez Technologies offers website development, software configuration, digital marketing, app development, branding and ongoing support. Open Services and Cart to explore the current catalogue and prices.';
+   else if(/support|help|message|contact/.test(q)) reply='Open Messages in your client portal to contact the Stylez Technologies team. Tell us what you need and include your order number if you have one.';
+   else reply='Thanks for asking. I can help you explore services, understand your orders, find the GPS delivery tools or contact support. You can also type your question in the Stylez AI Concierge.';
+   $('clientVoiceStatus').textContent='Concierge: '+reply; say(reply);
+   const aiInput=$('aiInput'); if(aiInput){aiInput.value=raw; if($('aiSend'))$('aiSend').click();}
+ }
+ function startVoice(){
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){$('clientVoiceStatus').textContent='Voice recognition is not supported in this browser. Try the latest Google Chrome or Microsoft Edge. Voice replies can still be enabled in the AI Concierge.';return;}
+   if(!window.isSecureContext && location.hostname!=='localhost'){$('clientVoiceStatus').textContent='Microphone access requires HTTPS or localhost.';return;}
+   try{voiceRec=new SR();voiceRec.lang='en-US';voiceRec.interimResults=true;voiceRec.continuous=false;voiceRec.onstart=()=>{$('clientVoiceOrb').classList.add('listening');$('clientVoiceStatus').textContent='Listening… Speak clearly.';$('clientVoiceStart').disabled=true;$('clientVoiceStop').disabled=false;};voiceRec.onresult=e=>{let final='',interim='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}$('clientVoiceTranscript').textContent=final||interim||'Listening…';if(final)conciergeReply(final.trim());};voiceRec.onerror=e=>{$('clientVoiceStatus').textContent='Microphone: '+e.error+'. Check browser microphone permission.';};voiceRec.onend=()=>{$('clientVoiceOrb').classList.remove('listening');$('clientVoiceStart').disabled=false;$('clientVoiceStop').disabled=true;voiceOn=false;};voiceOn=true;voiceRec.start();}catch(e){$('clientVoiceStatus').textContent='Could not start voice mode. Check microphone permission and try again.';}
+ }
+ function stopVoice(){if(voiceRec){try{voiceRec.stop();}catch(e){}}voiceOn=false;$('clientVoiceOrb').classList.remove('listening');$('clientVoiceStart').disabled=false;$('clientVoiceStop').disabled=true;$('clientVoiceStatus').textContent='Voice listening stopped.';}
+ $('clientVoiceStart')?.addEventListener('click',startVoice);$('clientVoiceStop')?.addEventListener('click',stopVoice);
+ $('clientVoiceMute')?.addEventListener('click',()=>{speakReplies=!speakReplies;$('clientVoiceMute').textContent=speakReplies?'🔊 Voice replies on':'🔇 Voice replies off';if(!speakReplies&&'speechSynthesis'in window)speechSynthesis.cancel();});
+ // Update summary figures as existing cart/order listeners run.
+ const refreshStats=()=>{if($('clientStatCart'))$('clientStatCart').textContent=(typeof cart!=='undefined'?cart:[]).reduce((n,x)=>n+x.qty,0);if($('clientStatOrders')&&$('ovOrderCount'))$('clientStatOrders').textContent=$('ovOrderCount').textContent.replace(/\D/g,'')||'0';};setInterval(refreshStats,1200);
+ window.addEventListener('beforeunload',()=>{stopGps();stopVoice();});
+})();
+</script>
+
+</body>
+</html>
